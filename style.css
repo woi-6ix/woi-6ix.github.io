@@ -224,3 +224,5 @@ dialog::backdrop{background:#010612bd;backdrop-filter:blur(8px)}
 }
 html:has(.paused){scroll-behavior:auto}
 body.paused *{transition:none!important;animation:none!important}
+
+.demo-hint{flex:1 0 100%;color:var(--muted);font-size:.875rem;line-height:1.6;margin-top:5px}

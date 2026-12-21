@@ -2,7 +2,7 @@
    The first four projects use the animated covers in scenes.js. */
 window.work = (() => {
   const repo = path => ['View on GitHub','https://github.com/woi-6ix/'+path];
-  const app = name => ['Open demo','https://'+name+'.streamlit.app/'];
+  const app = name => ['Streamlit demo','https://'+name+'.streamlit.app/'];
   const discuss = ['Connect on LinkedIn','https://www.linkedin.com/in/satya-sathwik-juttada-6ix/'];
   return [
     {
@@ -35,7 +35,7 @@ window.work = (() => {
     {
       id:'helios',title:'HELIOS',sub:'Options matrix dashboard',group:'Trading',
       text:['HELIOS scans option chains for spread candidates, including same-day iron condors. It puts approximate Greeks, a market regime estimate and news sentiment next to each setup.','An XGBoost ranker uses paper trades to compare candidates. The dashboard is a research tool for simulated trading.'],
-      tags:['Python','Streamlit','FinBERT','Options'],links:[repo('HELIOS_Options_Matrix_JXS'),app('helios-matrix-jxs')]
+      tags:['Python','Streamlit','FinBERT','Options'],links:[repo('HELIOS_Options_Matrix_JXS'),['Setup guide','https://github.com/woi-6ix/HELIOS_Options_Matrix_JXS#1-clone-the-repository']]
     },
     {
       id:'ares',title:'ARES Redline',sub:'TradingView strategy comparisons',group:'Trading',

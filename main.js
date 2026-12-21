@@ -104,6 +104,12 @@
       if(label.includes('LinkedIn'))el.innerHTML=icon('in');
       el.append(label);return el;
     }));
+    if(p.links.some(([,url])=>new URL(url).hostname.endsWith('.streamlit.app'))){
+      const note=document.createElement('small');
+      note.className='demo-hint';
+      note.textContent='If the demo is asleep, select the wake-up button on Streamlit. It can take a few minutes to start.';
+      $('#detail-links').append(note);
+    }
     if(!drawer.open)drawer.showModal();
     drawer.scrollTop=0;
   }
