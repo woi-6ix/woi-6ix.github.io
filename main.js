@@ -5,32 +5,34 @@
   const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
   const art=window.portfolioArt, projects=window.work;
   const menu=$('.menu-button'),nav=$('#nav'),drawer=$('#detail'),cover=$('#detail-art');
-  // Keep the resume sections aligned with the portfolio's technical toolkit.
+  // Highlight core skills in compact groups with a related project.
   for(const group of window.skillGroups){
-    const row=document.createElement('article');
-    row.className='skill-row';
+    const card=document.createElement('article');
+    card.className='skill-card';
     const heading=document.createElement('div');
     heading.className='skill-head';
     heading.innerHTML='<span class="skill-icon">'+icon(group.icon)+'</span>';
     const title=document.createElement('h3');
     title.textContent=group.title;
-    heading.append(title);row.append(heading);
-    const groups=document.createElement('div');
-    groups.className='skill-groups';
-    for(const section of group.sections){
-      const block=document.createElement('div');
-      block.className='skill-group';
-      const name=document.createElement('h4');name.textContent=section.title;
-      const pills=document.createElement('div');pills.className='skill-pills';
-      for(const item of section.items){
-        const pill=document.createElement('span');pill.textContent=item;pills.append(pill);
-      }
-      for(const item of section.learning||[]){
-        const pill=document.createElement('span');pill.className='learning';pill.textContent=item;pills.append(pill);
-      }
-      block.append(name,pills);groups.append(block);
+    heading.append(title);
+    const pills=document.createElement('div');
+    pills.className='skill-pills';
+    for(const item of group.items){
+      const pill=document.createElement('span');pill.textContent=item;pills.append(pill);
     }
-    row.append(groups);$('#skill-grid').append(row);
+    for(const item of group.learning||[]){
+      const pill=document.createElement('span');pill.className='learning';pill.textContent=item;pills.append(pill);
+    }
+    card.append(heading,pills);
+    const project=projects.find(p=>p.id===group.project);
+    if(project){
+      const button=document.createElement('button');
+      button.className='inline-link';button.dataset.project=project.id;
+      button.setAttribute('aria-haspopup','dialog');
+      button.textContent='Explore '+project.title;
+      card.append(button);
+    }
+    $('#skill-grid').append(card);
   }
   function menuOpen(value){
     menu.setAttribute('aria-expanded',String(value));
@@ -60,6 +62,7 @@
     $('.topbar').classList.toggle('solid',scrollY>16);
   }
   addEventListener('scroll',track,{passive:true});addEventListener('resize',track);
+  document.querySelector('.model-disclosure').addEventListener('toggle',track);
   const zone=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',hour:'2-digit',minute:'2-digit',hour12:false,timeZoneName:'short'});
   function localTime(){
     const now=new Date();$('#clock').dateTime=now.toISOString();$('#clock').textContent=zone.format(now);
