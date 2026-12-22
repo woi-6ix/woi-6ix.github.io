@@ -195,3 +195,18 @@ dialog::backdrop{background:#090f18b8;backdrop-filter:blur(4px)}
 @media(max-width:360px){.wrap{width:91%}h1{font-size:11.6vw}.hero-text .eyebrow{font-size:.77rem}.modes button{font-size:.76rem;padding-inline:5px}.pause{width:36px;height:36px}.section-top{flex-wrap:wrap}.section-top h2{font-size:1.65rem}.scene-label{inset:13px 11px auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 html:has(.paused){scroll-behavior:auto}body.paused *{transition:none!important;animation:none!important}
+
+/* Minimal matte-black surfaces; retain teal accents and illustration colors. */
+:root{--bg:#0b0b0b;--panel:#141414;--line:#252525;--border:#303030}
+.topbar{background:rgba(11,11,11,.98)}
+footer{background:var(--bg)}
+.project,.skill-card,.about-notes>div,dialog,.close,.open-icon,.lab,.model-disclosure,.modes,.pause,#nav.open{background:var(--panel);border-color:var(--border);box-shadow:none}
+.skill-pills span:not(.learning),#filters button,.tags span,.lab-modes button{background:#191919;border-color:#303030}
+.skill-icon,.note-icon{background:#202525}
+.project:hover{box-shadow:none;border-color:var(--brand)}
+.archive-row:hover,.resume:hover,.pause:hover,.modes button:hover,.social:hover{background:#1c1c1c}
+.modes button[aria-pressed=true],#filters [aria-pressed=true],.lab-modes button[aria-pressed=true]{background:#1d2928;border-color:#45615e;box-shadow:none}
+.scene-panel,.satellite{border-color:var(--border)}
+#horizon{opacity:.25;mix-blend-mode:screen}
+.journey-line{background:var(--line)}
+.footer-links{border-color:var(--line)}
