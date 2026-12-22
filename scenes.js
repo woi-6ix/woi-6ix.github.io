@@ -513,32 +513,6 @@ window.originalHeroArt = (() => {
     });
     c.restore();
   }
-  function satelliteLink(c,r,t){
-    c.save();
-    c.translate(-r*.20,r*.17);
-    planet(c,r*.72,t);
-    const a=-.88+.28*sin(t*.24+drag), x=r*1.48*cos(a), y=r*1.22*sin(a);
-    const d=hypot(x,y), gx=x/d*r*.72, gy=y/d*r*.72;
-    const beam=c.createLinearGradient(x,y,gx,gy);beam.addColorStop(0,'#9edaffaa');beam.addColorStop(1,'#64baff08');
-    c.beginPath();c.moveTo(x,y);c.lineTo(gx-gy*.12,gy+gx*.12);c.lineTo(gx+gy*.12,gy-gx*.12);c.closePath();c.fillStyle=beam;c.fill();
-    c.save();c.setLineDash([4,6]);line(c,x,y,gx,gy,'#b5e7ffb0',1);c.restore();
-    for(let i=0;i<4;i++){const p=(t*.65+i*.25)%1;spark(c,x+(gx-x)*p,y+(gy-y)*p,1.8,'75,196,255',true);}
-    for(let i=0;i<3;i++){const p=(t*.55+i/3)%1;c.beginPath();c.ellipse(gx,gy,r*.16*p,r*.07*p,a+pi/2,0,tau);c.strokeStyle='rgba(130,218,255,'+(1-p)*.8+')';c.lineWidth=1;c.stroke();}
-    c.save();c.translate(x,y);c.rotate(.28+.09*sin(t*.4));c.scale(r/150,r/150);
-    glow(c,0,0,60,'74,157,255',.24);
-    for(const dir of [-1,1]){
-      line(c,dir*15,0,dir*72,0,'#b7d3e8',3);
-      const l=dir<0?-76:28;
-      c.fillStyle='#153d75';c.fillRect(l,-17,48,34);c.strokeStyle='#8dbce9';c.lineWidth=1;c.strokeRect(l,-17,48,34);
-      for(let j=1;j<6;j++)line(c,l+j*8,-17,l+j*8,17,'#6b9ed0',.7);
-      for(let j=1;j<3;j++)line(c,l,-17+j*34/3,l+48,-17+j*34/3,'#6b9ed0',.7);
-    }
-    c.fillStyle='#b7cbdc';c.fillRect(-18,-21,36,42);c.strokeStyle='#e4f4ff';c.strokeRect(-18,-21,36,42);
-    c.fillStyle='#536e89';c.fillRect(-13,-15,26,27);c.fillStyle='#d6ad6b';c.fillRect(-10,-12,20,7);
-    line(c,0,20,0,31,'#c4d9e9',2);
-    c.beginPath();c.ellipse(0,32,17,6,0,0,tau);c.fillStyle='#d5e7f5';c.fill();line(c,0,32,0,43,'#b6d9ff',1.5);
-    spark(c,0,43,2,'78,191,255',true);c.restore();c.restore();
-  }
   function paintHero(){
     const {ctx:c,w,h}=surface(space);
     if(!sky||w!==width||h!==height)prepareSky();
@@ -548,7 +522,7 @@ window.originalHeroArt = (() => {
       spark(c,x+dx*2,y+dy*2,r,'102,176,255',k<.65);
     });c.globalAlpha=1;
     c.translate(cx+dx*7,cy+dy*5);
-    if(mode==='orbit')satelliteLink(c,R,clock);
+    if(mode==='orbit')planet(c,R,clock);
     else if(mode==='neural')network(c,R,clock);
     else field(c,R,clock);
   }
