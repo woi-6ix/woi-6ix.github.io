@@ -2,7 +2,7 @@
 (() => {
   function init(){
     const $=s=>document.querySelector(s),C=$('#model-canvas'),ctx=C.getContext('2d'),slider=$('#lab-slider');
-    const palette=['#8bc1ce','#dbab72','#92be9d'],bg=['#2c4858','#4a3d2d','#2b4739'];
+    const palette=['#bda1f4','#d59fb9','#92bca0'],bg=['#36264b','#47303e','#263f34'];
     let active='knn',point=[.52,.53],lastPanel=null;
     const settings={knn:5,kernel:10,hmm:78,lstm:3};
     const specs={
@@ -19,17 +19,17 @@
     function line(x,y,X,Y,col,width=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke()}
     function dot(x,y,r,col,stroke=null){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.1;ctx.stroke()}}
     function box(x,y,w,h,col,border,r=5){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=col;ctx.fill();if(border){ctx.strokeStyle=border;ctx.lineWidth=1;ctx.stroke()}}
-    function text(str,x,y,size=12,col='#b6cbd2',align='left'){ctx.fillStyle=col;ctx.font='600 '+size+'px Jakarta,Arial,sans-serif';ctx.textAlign=align;ctx.fillText(str,x,y)}
+    function text(str,x,y,size=12,col='#c3b3d9',align='left'){ctx.fillStyle=col;ctx.font='600 '+size+'px Jakarta,Arial,sans-serif';ctx.textAlign=align;ctx.fillText(str,x,y)}
     function plot(points,col,width){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));ctx.strokeStyle=col;ctx.lineWidth=width;ctx.stroke()}
     function base(w,h){
       const p={x:39,y:29,w:Math.max(100,w-57),h:Math.max(100,h-74)};
-      for(let i=0;i<=4;i++){line(p.x,p.y+i*p.h/4,p.x+p.w,p.y+i*p.h/4,'#344c54');line(p.x+i*p.w/4,p.y,p.x+i*p.w/4,p.y+p.h,'#344c54')}
-      line(p.x,p.y,p.x,p.y+p.h,'#68868e');line(p.x,p.y+p.h,p.x+p.w,p.y+p.h,'#68868e');
+      for(let i=0;i<=4;i++){line(p.x,p.y+i*p.h/4,p.x+p.w,p.y+i*p.h/4,'#362946');line(p.x+i*p.w/4,p.y,p.x+i*p.w/4,p.y+p.h,'#362946')}
+      line(p.x,p.y,p.x,p.y+p.h,'#766090');line(p.x,p.y+p.h,p.x+p.w,p.y+p.h,'#766090');
       return p;
     }
     function draw(){
       const w=C.clientWidth,h=C.clientHeight;if(!w||!h)return;
-      const d=Math.min(devicePixelRatio||1,2);C.width=Math.round(w*d);C.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle='#172229';ctx.fillRect(0,0,w,h);ctx.lineJoin='round';ctx.lineCap='round';
+      const d=Math.min(devicePixelRatio||1,2);C.width=Math.round(w*d);C.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle='#100c17';ctx.fillRect(0,0,w,h);ctx.lineJoin='round';ctx.lineCap='round';
       if(active==='knn'){
         const p=base(w,h);lastPanel=p;
         const [qx,qy]=point, q=[p.x+p.w*qx,p.y+p.h*(1-qy)];
@@ -37,23 +37,23 @@
         let votes=neighbors.filter(v=>v[2]===1).length;
         const a=neighbors.length-votes,b=votes, winner=b>a?1:0;
         for(const v of neighbors){
-          const x=p.x+p.w*v[0],y=p.y+p.h*(1-v[1]);line(q[0],q[1],x,y,'#83a2ad',1.2);
-          ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.strokeStyle='#95bcc6';ctx.stroke();
+          const x=p.x+p.w*v[0],y=p.y+p.h*(1-v[1]);line(q[0],q[1],x,y,'#9e86c0',1.2);
+          ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.strokeStyle='#bba0e6';ctx.stroke();
         }
-        pts.forEach(([x,y,k])=>dot(p.x+p.w*x,p.y+p.h*(1-y),4.5,palette[k],'#172229'));
+        pts.forEach(([x,y,k])=>dot(p.x+p.w*x,p.y+p.h*(1-y),4.5,palette[k],'#100c17'));
         // Diamond distinguishes the query point.
-        ctx.beginPath();ctx.moveTo(q[0],q[1]-8);ctx.lineTo(q[0]+8,q[1]);ctx.lineTo(q[0],q[1]+8);ctx.lineTo(q[0]-8,q[1]);ctx.closePath();ctx.fillStyle=palette[winner];ctx.fill();ctx.strokeStyle='#eff7f4';ctx.lineWidth=1.4;ctx.stroke();
-        text('Feature 1',p.x+p.w/2,h-10,12,'#a9c0ca','center');ctx.save();ctx.translate(13,p.y+p.h/2);ctx.rotate(-Math.PI/2);text('Feature 2',0,0,12,'#a9c0ca','center');ctx.restore();
+        ctx.beginPath();ctx.moveTo(q[0],q[1]-8);ctx.lineTo(q[0]+8,q[1]);ctx.lineTo(q[0],q[1]+8);ctx.lineTo(q[0]-8,q[1]);ctx.closePath();ctx.fillStyle=palette[winner];ctx.fill();ctx.strokeStyle='#f3eafd';ctx.lineWidth=1.4;ctx.stroke();
+        text('Feature 1',p.x+p.w/2,h-10,12,'#b9a9ce','center');ctx.save();ctx.translate(13,p.y+p.h/2);ctx.rotate(-Math.PI/2);text('Feature 2',0,0,12,'#b9a9ce','center');ctx.restore();
         dot(53,14,4,palette[0]);text('Class A',62,18,11);dot(127,14,4,palette[1]);text('Class B',136,18,11);
         $('#lab-status').textContent='Class '+(winner?'B':'A')+' · '+a+' A votes, '+b+' B votes.';
         C.setAttribute('aria-label','KNN demonstration. Classified as '+(winner?'B':'A')+'. Use arrow keys to move the query point.');
       } else if(active==='kernel'){
         const p=base(w,h),X=i=>p.x+i*p.w/(series.length-1),Y=v=>p.y+(1-v)*p.h,sigma=settings.kernel/100*(series.length-1);
-        series.forEach((v,i)=>dot(X(i),Y(v),3.2,'#83a5ad'));
+        series.forEach((v,i)=>dot(X(i),Y(v),3.2,'#9276b7'));
         const fitted=series.map((_,i)=>{let num=0,den=0;series.forEach((v,j)=>{const k=Math.exp(-((j-i)**2)/(2*sigma*sigma));num+=k*v;den+=k});return num/den});
-        plot(fitted.map((v,i)=>[X(i),Y(v)]),'#a0d5cf',2.5);
-        text('Observed samples',p.x,18,11);line(Math.min(w-116,175),14,Math.min(w-96,195),14,'#a0d5cf',2.5);
-        text('Smoothed trend',w-16,18,11,'#a0d5cf','right');text('Time',p.x+p.w/2,h-10,12,'#a9c0ca','center');
+        plot(fitted.map((v,i)=>[X(i),Y(v)]),'#c8abf9',2.5);
+        text('Observed samples',p.x,18,11);line(Math.min(w-116,175),14,Math.min(w-96,195),14,'#c8abf9',2.5);
+        text('Smoothed trend',w-16,18,11,'#c8abf9','right');text('Time',p.x+p.w/2,h-10,12,'#b9a9ce','center');
         $('#lab-status').textContent='Bandwidth '+(settings.kernel/100).toFixed(2)+' · '+(settings.kernel<8?'More responsive':settings.kernel<16?'Moderate smoothing':'Smoother trend');
       } else if(active==='hmm'){
         const p=base(w,h);let prob=[1/3,1/3,1/3];const persist=settings.hmm/100,means=[-.6,0,.6];
@@ -63,26 +63,26 @@
         });
         const step=p.w/obs.length;
         post.forEach((pr,i)=>{const j=pr.indexOf(Math.max(...pr));ctx.fillStyle=bg[j];ctx.fillRect(p.x+step*i,p.y,step+.3,p.h)});
-        plot(obs.map((v,i)=>[p.x+step*(i+.5),p.y+p.h*(.5-v*.41)]),'#e0eaee',1.7);
-        obs.forEach((v,i)=>dot(p.x+step*(i+.5),p.y+p.h*(.5-v*.41),2.3,'#e0eaee'));
+        plot(obs.map((v,i)=>[p.x+step*(i+.5),p.y+p.h*(.5-v*.41)]),'#e8dff3',1.7);
+        obs.forEach((v,i)=>dot(p.x+step*(i+.5),p.y+p.h*(.5-v*.41),2.3,'#e8dff3'));
         ['Down','Neutral','Up'].forEach((n,i)=>{dot(p.x+i*p.w/3,14,4,palette[i]);text(n,p.x+8+i*p.w/3,18,11)});
-        text('Observations over time',p.x+p.w/2,h-10,11,'#a9c0ca','center');
+        text('Observations over time',p.x+p.w/2,h-10,11,'#b9a9ce','center');
         const idx=prob.indexOf(Math.max(...prob));$('#lab-status').textContent='Latest state: '+['Down','Neutral','Up'][idx]+' · '+Math.round(prob[idx]*100)+'% illustrative probability.';
       } else {
         const n=settings.lstm,pad=18,step=(w-pad*2)/n,y=h*.42,bw=Math.min(64,step*.73),bh=47;
         const x=i=>pad+step*(i+.5);
-        line(x(0),y-34,x(n-1),y-34,'#86a7b9',1.6);
-        text('Cell memory',w/2,y-43,12,'#b7cbd2','center');
+        line(x(0),y-34,x(n-1),y-34,'#a18abf',1.6);
+        text('Cell memory',w/2,y-43,12,'#c5b3dd','center');
         for(let i=0;i<n;i++){
-          const X=x(i);box(X-bw/2,y-bh/2,bw,bh,'#2a444c','#7b9da6',7);
-          text('LSTM',X,y+4,Math.min(11,bw*.2),'#dceeed','center');
-          line(X,y+bh/2,X,y+67,'#86a7ae',1.2);dot(X,y+67,3.1,'#a5c7be');
-          text('x'+(i+1),X,y+88,12,'#b7cbd2','center');
-          line(X,y-bh/2,X,y-34,'#86a7ae');
-          if(i<n-1){line(X+bw/2,y,x(i+1)-bw/2,y,'#9fbdc8',1.5);dot(x(i+1)-bw/2,y,2,'#9fbdc8')}
+          const X=x(i);box(X-bw/2,y-bh/2,bw,bh,'#342449','#8c72ae',7);
+          text('LSTM',X,y+4,Math.min(11,bw*.2),'#e9dbfc','center');
+          line(X,y+bh/2,X,y+67,'#9e85c1',1.2);dot(X,y+67,3.1,'#bda6e0');
+          text('x'+(i+1),X,y+88,12,'#c5b3dd','center');
+          line(X,y-bh/2,X,y-34,'#9e85c1');
+          if(i<n-1){line(X+bw/2,y,x(i+1)-bw/2,y,'#b59dd8',1.5);dot(x(i+1)-bw/2,y,2,'#b59dd8')}
         }
-        line(x(n-1),y-34,x(n-1),y-68,'#dbab72',1.4);box(x(n-1)-bw/2,y-97,bw,25,'#4c3e2b','#a28b66',5);
-        text('Output',x(n-1),y-81,Math.min(11,bw*.18),'#f1d5a9','center');
+        line(x(n-1),y-34,x(n-1),y-68,'#d59fb9',1.4);box(x(n-1)-bw/2,y-97,bw,25,'#422d51','#a989c8',5);
+        text('Output',x(n-1),y-81,Math.min(11,bw*.18),'#e7d0fc','center');
         $('#lab-status').textContent=n+' historical inputs → recurrent state → next-step output.';
       }
     }
