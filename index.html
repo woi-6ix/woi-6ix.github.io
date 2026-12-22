@@ -18,7 +18,7 @@
   <script defer src="lab.js?v=bc45207c1f"></script>
   <script defer src="scenes.js?v=8c864f3faa"></script>
   <script defer src="main.js?v=7a5f01a37a"></script>
-</head>
+<style>.experience-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}.experience-split .experience-art{margin:0;max-width:none}.experience-art img{display:block;width:100%;height:auto;object-fit:contain}.experience-split:has(figure[hidden]){grid-template-columns:1fr}.experience-art[hidden]{display:none}@media(max-width:700px){.experience-split{grid-template-columns:1fr}}</style></head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8M8 16h6"/></symbol>
@@ -137,24 +137,24 @@
     <section id="experience" class="section wrap lower" aria-labelledby="job-title">
       <div class="experience-title">
         <h2 id="job-title">Experience<span>.</span></h2>
-        <div class="satellite"><canvas id="satellite" aria-hidden="true"></canvas><span class="art-caption">Inspired by FINCH · UTAT Space Systems</span></div>
+        
       </div>
       <div class="timeline">
         <details open>
           <summary><span class="meta">Present</span><h3>AION Quant Labs</h3><span class="subtitle">Founder &amp; CEO</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div><p>I build the tools I use to research options and energy markets. KAIROS generates signals, ARGUS tracks what happens to each paper order, and IRIS measures sentiment in financial news.</p><button class="inline-link" data-project="argus">Explore ARGUS</button><figure class="experience-art"><canvas id="experience-aion" aria-hidden="true"></canvas><figcaption>Quantitative trading · illustrative market signals</figcaption></figure></div>
+          <div class="experience-split"><div><p>I build the tools I use to research options and energy markets. KAIROS generates signals, ARGUS tracks what happens to each paper order, and IRIS measures sentiment in financial news.</p><button class="inline-link" data-project="argus">Explore ARGUS</button></div><figure class="experience-art"><img src="https://github.com/user-attachments/assets/ebbd87ad-01f8-47af-9ebf-1d6b91ca7424" alt="ARGUS trading dashboard screenshot" loading="lazy"><figcaption>ARGUS Terminal</figcaption></figure></div>
         </details>
         <details>
           <summary><span class="meta">May 2024 – May 2025</span><h3>Ontario Power Generation</h3><span class="subtitle">Data Engineering Intern</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div><p>I built contract dashboards for New Nuclear, automated Excel reporting in Python and Power Automate, and created a tracker for changes in Canada–U.S. energy trade policy. I also contributed to a contract search prototype for ChatOPG.</p><button class="inline-link" data-project="opg">View the projects</button><figure class="experience-art"><canvas id="experience-opg" aria-hidden="true"></canvas><figcaption>Energy infrastructure · illustrative transmission grid</figcaption></figure></div>
+          <div class="experience-split"><div><p>I built contract dashboards for New Nuclear, automated Excel reporting in Python and Power Automate, and created a tracker for changes in Canada–U.S. energy trade policy. I also contributed to a contract search prototype for ChatOPG.</p><button class="inline-link" data-project="opg">View the projects</button></div><figure class="experience-art"><canvas id="experience-opg" aria-hidden="true"></canvas><figcaption>Energy infrastructure · illustrative transmission grid</figcaption></figure></div>
         </details>
         <details>
           <summary><span class="meta">May – August 2023</span><h3>ATOMS Lab</h3><span class="subtitle">Machine Learning Researcher · University of Toronto</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div><p>I used R and Python to study the relationship between environmental exposure and childhood leukemia in Windsor, Ontario. I also co-authored a paper on teaching engineering through causal inference.</p><button class="inline-link" data-project="sefi">View the publication</button><figure class="experience-art"><canvas id="experience-atoms" aria-hidden="true"></canvas><figcaption>Causal inference · illustrative research model</figcaption></figure></div>
+          <div class="experience-split"><div><p>I used R and Python to study the relationship between environmental exposure and childhood leukemia in Windsor, Ontario. I also co-authored a paper on teaching engineering through causal inference.</p><button class="inline-link" data-project="sefi">View the publication</button></div><figure class="experience-art" hidden><img src="assets/atoms-publication.webp" alt="Published SEFI research paper" loading="lazy" onload="this.parentElement.hidden=false"><figcaption>SEFI Journal · 2024</figcaption></figure></div>
         </details>
         <details>
           <summary><span class="meta">Student teams</span><h3>University of Toronto</h3><span class="subtitle">UTAT Space Systems &amp; iGEM Toronto</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div><p>With UTAT, I worked on the FINCH satellite mission to map crop residue from orbit. At iGEM Toronto, my teams explored oak wilt detection and methane capture.</p><button class="inline-link" data-project="finch">Explore FINCH</button></div>
+          <div class="experience-split"><div><p>With UTAT, I worked on the FINCH satellite mission to map crop residue from orbit. At iGEM Toronto, my teams explored oak wilt detection and methane capture.</p><button class="inline-link" data-project="finch">Explore FINCH</button></div><figure class="experience-art" hidden><img src="assets/finch-satellite.webp" alt="CubeSat hardware photographs" loading="lazy" onload="this.parentElement.hidden=false"><figcaption>Satellite hardware</figcaption></figure></div>
         </details>
       </div>
     </section>
