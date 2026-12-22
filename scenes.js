@@ -61,7 +61,7 @@ window.portfolioArt = (() => {
       if(data[(y*w+x)*4+3]>120)land.push([sin(lng)*cos(lat),sin(lat),cos(lng)*cos(lat)]);
     }}
   })();
-  let mode='orbit',time=0,drag=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let mode='neural',time=0,drag=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
   const scene=$('#scene'),space=$('#space');
   function planet(c,w,h,t){
     backdrop(c,w,h,'#1d2933');
@@ -209,6 +209,12 @@ window.portfolioArt = (() => {
     for(const [x,y] of [[-161,-92],[178,70],[122,-112],[-179,95]])mark(c,x,y,5);
     c.restore();
   }
+  function causal(c,w,h,t){
+    backdrop(c,w,h,'#1c292b');c.save();fit(c,w,h,500,300);
+    const nodes=[[85,75,'Exposure'],[85,225,'Covariates'],[250,150,'Causal model'],[415,150,'Outcome']];
+    for(const [a,b] of [[0,2],[1,2],[2,3],[1,3]]){const [x,y]=nodes[a],[u,v]=nodes[b];segment(c,x,y,u,v,'#668e91',1.4);const p=(t*.35+a*.2+b*.13)%1;circle(c,x+(u-x)*p,y+(v-y)*p,3,'#b6d8cf');}
+    nodes.forEach(([x,y,n])=>{rect(c,x-65,y-23,130,46,'#263d40','#789e9e',7);label(c,n,x,y+4,13,'#d4e5e2','center')});c.restore();
+  }
   function horizon(c,w,h,t){
     const rng=rand(21);c.fillStyle='#000000';c.fillRect(0,0,w,h);
     for(let j=0;j<11;j++){
@@ -225,6 +231,9 @@ window.portfolioArt = (() => {
     const {ctx:c,w,h}=surface(canvas);c.lineJoin='round';c.lineCap='round';
     switch(items.get(canvas)){
       case 'space':hero(c,w,h,time);break;
+      case 'experience-aion':market(c,w,h,time,true);break;
+      case 'experience-opg':energy(c,w,h,time,true);break;
+      case 'experience-atoms':causal(c,w,h,time);break;
       case 'satellite':craft(c,w,h,time);break;
       case 'footer':horizon(c,w,h,time);break;
       case 'kairos':market(c,w,h,time,true);break;
@@ -240,7 +249,7 @@ window.portfolioArt = (() => {
   const resize=new ResizeObserver(entries=>{entries.forEach(e=>{if(items.has(e.target))paint(e.target)})});
   function register(c,name){if(!c)return;items.set(c,name);intersection.observe(c);resize.observe(c);paint(c)}
   function unregister(c){visible.delete(c);items.delete(c);intersection.unobserve(c);resize.unobserve(c)}
-  register(space,'space');register($('#satellite'),'satellite');register($('#horizon'),'footer');
+  register(space,'space');register($('#experience-aion'),'experience-aion');register($('#experience-opg'),'experience-opg');register($('#experience-atoms'),'experience-atoms');register($('#satellite'),'satellite');register($('#horizon'),'footer');
   const pause=$('.pause'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
   function setPaused(value){
     paused=value;document.body.classList.toggle('paused',paused);
