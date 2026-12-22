@@ -5,6 +5,20 @@
   const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
   const art=window.portfolioArt, projects=window.work;
   const menu=$('.menu-button'),nav=$('#nav'),drawer=$('#detail'),cover=$('#detail-art');
+  for(const group of window.skillGroups){
+    const p=projects.find(project=>project.id===group.project);
+    const card=document.createElement('article');
+    card.className='skill-card';
+    card.innerHTML='<div class="skill-head"><span class="skill-icon">'+icon(group.icon)+'</span><div><h3>'+group.title+'</h3><div class="skill-sub">'+group.subtitle+'</div></div></div><div class="skill-pills">'+group.items.map(item=>'<span>'+item+'</span>').join('')+(group.learning||[]).map(item=>'<span class="learning">'+item+'</span>').join('')+'</div>';
+    if(p){
+      const button=document.createElement('button');
+      button.className='inline-link';button.dataset.project=p.id;
+      button.setAttribute('aria-haspopup','dialog');
+      button.textContent='Explore '+p.title+' ↗';
+      card.append(button);
+    }
+    $('#skill-grid').append(card);
+  }
   function menuOpen(value){
     menu.setAttribute('aria-expanded',String(value));
     menu.setAttribute('aria-label',value?'Close navigation':'Open navigation');
@@ -23,6 +37,7 @@
   document.addEventListener('focusin',e=>{if(!e.target.closest('.nav-row')&&nav.classList.contains('open'))menuOpen(false)});
   const anchors=$$('#nav a').map(a=>[a,$(a.hash)]);
   function track(){
+    document.documentElement.style.setProperty('--progress',Math.min(100,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100))+'%');
     let at='home';
     for(const [,el] of anchors)if(el.getBoundingClientRect().top<innerHeight*.31)at=el.id;
     if(document.documentElement.scrollHeight-innerHeight-scrollY<6)at='contact';
