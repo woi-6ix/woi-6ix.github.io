@@ -526,7 +526,7 @@ window.originalHeroArt = (() => {
     else if(mode==='neural')network(c,R,clock);
     else field(c,R,clock);
   }
-  return {paint(nextMode,t,rotation){if(!space.clientWidth||!space.clientHeight)return;if(mode!==nextMode){mode=nextMode;sky=null}clock=t;drag=rotation;paintHero();}};
+  return {pointer(x,y){targetX=x;targetY=y;},paint(nextMode,t,rotation){dx+=(targetX-dx)*.065;dy+=(targetY-dy)*.065;if(!space.clientWidth||!space.clientHeight)return;if(mode!==nextMode){mode=nextMode;sky=null}clock=t;drag=rotation;paintHero();}};
 })();
 
 /* Canvas illustrations for the portfolio. Data paths, prices and signal traces are illustrative. */
@@ -793,8 +793,9 @@ window.portfolioArt = (() => {
     $('#scene-title').textContent=modes[mode][0];$('#scene-sub').textContent=modes[mode][1];
     document.querySelectorAll('[data-mode]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));paint(space);
   }));
-  let grab=null;scene.addEventListener('pointerdown',e=>{if(mode!=='orbit')return;grab={x:e.clientX,drag};scene.setPointerCapture(e.pointerId)});
-  scene.addEventListener('pointermove',e=>{if(!grab)return;drag=grab.drag+(e.clientX-grab.x)*.009;paint(space)});
+  let grab=null;scene.addEventListener('pointerdown',e=>{grab={x:e.clientX,drag};scene.setPointerCapture(e.pointerId)});
+  scene.addEventListener('pointermove',e=>{if(!grab)return;drag=grab.drag-(e.clientX-grab.x)*.008;paint(space)});
   scene.addEventListener('lostpointercapture',()=>grab=null);
+  document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!paused)window.originalHeroArt.pointer((e.clientX/innerWidth-.5)*2,(e.clientY/innerHeight-.5)*2)},{passive:true});
   return {register,unregister,render};
 })();
