@@ -12,8 +12,8 @@ From this folder, run `python -m http.server 8000` and open [localhost:8000](htt
 
 - Edit `projects.js` for descriptions, tags and project links. Keep each ID stable so shared links like `#project/kairos` keep working.
 - Edit `index.html` for the introduction, work history, profile and contact links.
-- Edit `skills.js` to update the core coding skills and their related projects.
-- `style.css` sets the responsive minimalist layout. `main.js` handles navigation, skills cards, scroll progress, category filters and project dialogs.
+- Edit `skills.js` to update the resume-style skill categories and grouped skills.
+- `style.css` sets the responsive dark minimalist layout. `main.js` handles navigation, skill sections, scroll progress, category filters and project dialogs.
 - `lab.js` implements four interactive model examples (KNN, Gaussian kernel smoothing, HMM filtering and a schematic LSTM sequence).
 - `scenes.js` draws the four interactive environments and the project art with Canvas. Drag the globe to rotate it, or use the pause control to stop motion. The site respects the system’s reduced-motion setting.
 - GitHub Pages can serve the repository root on `main`.

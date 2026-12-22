@@ -5,19 +5,32 @@
   const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
   const art=window.portfolioArt, projects=window.work;
   const menu=$('.menu-button'),nav=$('#nav'),drawer=$('#detail'),cover=$('#detail-art');
+  // Keep the resume sections aligned with the portfolio's technical toolkit.
   for(const group of window.skillGroups){
-    const p=projects.find(project=>project.id===group.project);
-    const card=document.createElement('article');
-    card.className='skill-card';
-    card.innerHTML='<div class="skill-head"><span class="skill-icon">'+icon(group.icon)+'</span><div><h3>'+group.title+'</h3><div class="skill-sub">'+group.subtitle+'</div></div></div><div class="skill-pills">'+group.items.map(item=>'<span>'+item+'</span>').join('')+(group.learning||[]).map(item=>'<span class="learning">'+item+'</span>').join('')+'</div>';
-    if(p){
-      const button=document.createElement('button');
-      button.className='inline-link';button.dataset.project=p.id;
-      button.setAttribute('aria-haspopup','dialog');
-      button.textContent='Explore '+p.title+' ↗';
-      card.append(button);
+    const row=document.createElement('article');
+    row.className='skill-row';
+    const heading=document.createElement('div');
+    heading.className='skill-head';
+    heading.innerHTML='<span class="skill-icon">'+icon(group.icon)+'</span>';
+    const title=document.createElement('h3');
+    title.textContent=group.title;
+    heading.append(title);row.append(heading);
+    const groups=document.createElement('div');
+    groups.className='skill-groups';
+    for(const section of group.sections){
+      const block=document.createElement('div');
+      block.className='skill-group';
+      const name=document.createElement('h4');name.textContent=section.title;
+      const pills=document.createElement('div');pills.className='skill-pills';
+      for(const item of section.items){
+        const pill=document.createElement('span');pill.textContent=item;pills.append(pill);
+      }
+      for(const item of section.learning||[]){
+        const pill=document.createElement('span');pill.className='learning';pill.textContent=item;pills.append(pill);
+      }
+      block.append(name,pills);groups.append(block);
     }
-    $('#skill-grid').append(card);
+    row.append(groups);$('#skill-grid').append(row);
   }
   function menuOpen(value){
     menu.setAttribute('aria-expanded',String(value));
