@@ -125,6 +125,31 @@
     $('#detail-text').replaceChildren(...p.text.map(t=>{
       const el=document.createElement('p');el.textContent=t;return el;
     }));
+    if(p.replay){
+      const section=document.createElement('section');
+      section.innerHTML=`
+        <label>Simulated net P&amp;L · CAD
+          <select style="display:block;margin:12px 0;width:100%;font:inherit;color:inherit;background:#15232d;border:1px solid #48606c;border-radius:8px;padding:10px">
+            <option value="1">Nov 26 – Dec 22, 2026 · 108 hours</option>
+            <option value="2">Nov 22 – Dec 22, 2026 · 124 hours</option>
+          </select>
+        </label>
+        <div aria-live="polite"></div>
+        <p>Both windows end on the same day. Each simulated trade assumes 1 MW for one hour and CAD 1/MWh in costs. No live orders.</p>`;
+      const select=section.querySelector('select'),results=section.querySelector('div');
+      function compare(){
+        results.replaceChildren(...p.replay.map(row=>{
+          const line=document.createElement('div'),amount=document.createElement('strong');
+          line.style.cssText='display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums';
+          amount.textContent='$'+row[Number(select.value)].toFixed(2);
+          line.append(row[0],amount);
+          return line;
+        }));
+      }
+      select.addEventListener('change',compare);
+      compare();
+      $('#detail-text').append(section);
+    }
     $('#detail-tags').replaceChildren(...p.tags.map(t=>{
       const el=document.createElement('span');el.textContent=t;return el;
     }));

@@ -27,10 +27,13 @@ window.work = (() => {
       links:[repo('IRIS_FinBERT_Console_JXS'),app('iris-finbert-console-jxs')]
     },
     {
-      id:'aether',title:'AETHER',sub:'Power trading LSTM engine',group:'Energy',art:'aether',tone:'255,153,94',status:'In development',
-      text:['Electricity demand has a daily rhythm, but price spikes can disrupt it. I’m building AETHER to test how well a long short-term memory network can use recent market history to forecast power prices.',
-        'My first benchmark is a simple seasonal forecast. I plan to compare the two on future time windows and look separately at the hours when prices change sharply.'],
-      tags:['Power markets','LSTM','Time series'],links:[discuss]
+      id:'aether',title:'AETHER',sub:'Power trading · LC, HMM & LSTM',group:'Energy',art:'aether',tone:'255,153,94',status:'Research replay · v0.3',
+      text:['I forecast the difference between real-time and day-ahead electricity prices in Toronto for four evening hours each day.',
+        'Lorentzian Classification (LC) finds seven similar past hours. A two-state hidden Markov model (HMM) estimates grid pressure. I compare their average forecast with a long short-term memory network (LSTM) and a blend of all three.',
+        'LC + HMM beat the LSTM but trailed selling every hour in both replays. In the 27-day sample it sold 105 times, skipped three hours and never bought. This short sample offers little evidence of a trading edge.',
+        'Both fixed-point blends matched all 108 decisions in simulation for the Tang Nano 9K FPGA. Physical board testing is pending.'],
+      replay:[['LC + HMM',625.07,463.49],['LC + HMM + LSTM',564.51,402.94],['LSTM',537.47,375.90],['Always sell',653.91,492.34]],
+      tags:['Ontario power','Lorentzian Classification','HMM','LSTM','FPGA'],links:[discuss]
     },
     {
       id:'helios',title:'HELIOS',sub:'Options matrix dashboard',group:'Trading',
