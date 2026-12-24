@@ -12,7 +12,7 @@ window.work = (() => {
         'LC + HMM beat the LSTM but trailed selling every hour in both replays. In the 27-day sample it sold 105 times, skipped three hours and never bought. This short sample offers little evidence of a trading edge.',
         'Both fixed-point blends matched all 108 decisions in simulation for the Tang Nano 9K FPGA. Physical board testing is pending.'],
       replay:[['LC + HMM',625.07,463.49],['LC + HMM + LSTM',564.51,402.94],['LSTM',537.47,375.90],['Always sell',653.91,492.34]],
-      tags:['Ontario power','Lorentzian Classification','HMM','LSTM','FPGA'],links:[['Private report · Vercel sign-in','https://jxs-aether.vercel.app/'],discuss]
+      tags:['Ontario power','Lorentzian Classification','HMM','LSTM','FPGA'],links:[['Open interactive report','https://jxs-aether.vercel.app/'],discuss]
     },
     {
       id:'kairos', title:'KAIROS', sub:'ML swing trading engine', group:'Trading', art:'kairos', tone:'68,169,255',

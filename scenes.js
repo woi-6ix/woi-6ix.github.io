@@ -55,7 +55,7 @@ window.originalHeroArt = (() => {
     }
     return s;
   }
-  const palette={orbit:'112,204,255',neural:'176,152,255',markets:'78,228,206',energy:'255,185,105'};
+  const palette={waves:'76,194,205',orbit:'112,204,255',neural:'176,152,255',markets:'78,228,206',energy:'255,185,105'};
   let mode='orbit',clock=0,drag=0,dx=0,dy=0,targetX=0,targetY=0,paused=matchMedia('(prefers-reduced-motion:reduce)').matches;
   let sky,stars=[],width,height,cx,cy,R,nebula;
   const space=$('#space'),scene=$('#scene');
@@ -513,6 +513,29 @@ window.originalHeroArt = (() => {
     });
     c.restore();
   }
+  // A traveling wave field, projected in depth around the hero artwork.
+  function waveField(c,r,t){
+    c.save();
+    c.globalCompositeOperation='lighter';
+    c.rotate(-.18+dx*.09);
+    const phase=t*.88+drag*2;
+    for(let k=0;k<39;k++){
+      const z=k/38, depth=.72+z*.42;
+      const tone=k%9===0?'254,190,117':k<20?'100,167,254':'75,231,210';
+      const pos=u=>{
+        const a=u*2-1, swell=sin(5*a+z*4-phase)*.33+cos(8*a-z*5+phase*.71)*.17;
+        return [r*(1.19*a*depth+.21*(z-.5)),r*((z-.5)*(1.07+dy*.31)+swell*(1-a*a)*depth+.08*sin(3*a+phase))];
+      };
+      c.beginPath();
+      for(let i=0;i<=88;i++){const [x,y]=pos(i/88);if(i)c.lineTo(x,y);else c.moveTo(x,y)}
+      c.strokeStyle='rgba('+tone+','+(.14+.34*z)+')';c.lineWidth=k%9===0?1.45:.85;c.stroke();
+      if(k%3===0){
+        const u=(t*(.11+.045*z)+k*.618)%1,[x,y]=pos(u);
+        glow(c,x,y,11,tone,.48);dot(c,x,y,1.7,'#defefa');
+      }
+    }
+    c.restore();
+  }
   function paintHero(){
     const {ctx:c,w,h}=surface(space);
     if(!sky||w!==width||h!==height)prepareSky();
@@ -524,6 +547,7 @@ window.originalHeroArt = (() => {
     c.translate(cx+dx*7,cy+dy*5);
     if(mode==='orbit')planet(c,R,clock);
     else if(mode==='neural')network(c,R,clock);
+    else if(mode==='waves')waveField(c,R,clock);
     else field(c,R,clock);
   }
   return {pointer(x,y){targetX=x;targetY=y;},paint(nextMode,t,rotation){dx+=(targetX-dx)*.065;dy+=(targetY-dy)*.065;if(!space.clientWidth||!space.clientHeight)return;if(mode!==nextMode){mode=nextMode;sky=null}clock=t;drag=rotation;paintHero();}};
@@ -754,11 +778,12 @@ window.portfolioArt = (() => {
     }
     for(let i=0;i<10;i++){const x=w*(rng()*.14+(i<5?.01:.83)),y=h*(.12+rng()*.56);mark(c,x,y,3)}
   }
-  const modes={orbit:['In orbit','Drag to rotate'],neural:['Neural network','Illustrative signal flow'],markets:['Market structure','Illustrative price series'],energy:['Power & energy','Illustrative transmission grid']};
+  const modes={waves:['Wave field','Drag to shift phase'],orbit:['In orbit','Drag to rotate'],neural:['Neural network','Illustrative signal flow'],markets:['Market structure','Illustrative price series'],energy:['Power & energy','Illustrative transmission grid']};
   function hero(c,w,h,t){if(mode==='orbit')planet(c,w,h,t);else if(mode==='neural')network(c,w,h,t);else if(mode==='markets')market(c,w,h,t);else energy(c,w,h,t)}
   const visible=new Set(),items=new Map();let task=0,last=0;
   function paint(canvas){
     if(!canvas?.clientWidth||!canvas.clientHeight)return;
+    if(items.get(canvas)==='demo'){canvas.drawMotion?.(time);return}
     const {ctx:c,w,h}=surface(canvas);c.lineJoin='round';c.lineCap='round';
     switch(items.get(canvas)){
       case 'space':window.originalHeroArt.paint(mode,time,drag);break;
@@ -784,12 +809,13 @@ window.portfolioArt = (() => {
   const pause=$('.pause'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
   function setPaused(value){
     paused=value;document.body.classList.toggle('paused',paused);
+    if(paused)$('#model-canvas')?.drawMotion?.(time);
     pause.setAttribute('aria-label',paused?'Play animations':'Pause animations');pause.title=paused?'Play animations':'Pause animations';
     pause.querySelector('use').setAttribute('href',paused?'#play':'#pause');if(!paused)run();
   }
   setPaused(paused);pause.addEventListener('click',()=>setPaused(!paused));reduce.addEventListener('change',e=>setPaused(e.matches));document.addEventListener('visibilitychange',run);
   document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{
-    mode=b.dataset.mode;drag=0;scene.style.cursor=mode==='orbit'?'grab':'default';
+    mode=b.dataset.mode;drag=0;scene.style.cursor=(mode==='orbit'||mode==='waves')?'grab':'default';
     $('#scene-title').textContent=modes[mode][0];$('#scene-sub').textContent=modes[mode][1];
     document.querySelectorAll('[data-mode]').forEach(v=>v.setAttribute('aria-pressed',String(v===b)));paint(space);
   }));

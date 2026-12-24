@@ -27,6 +27,16 @@
       line(p.x,p.y,p.x,p.y+p.h,'#68868e');line(p.x,p.y+p.h,p.x+p.w,p.y+p.h,'#68868e');
       return p;
     }
+    // Keep model outputs fixed while moving highlights over a cached plot.
+    const still=document.createElement('canvas');
+    let highlight=null;
+    C.drawMotion=t=>{
+      if(!highlight||!still.width||C.width!==still.width||C.height!==still.height)return;
+      ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(still,0,0);ctx.restore();
+      if(document.body.classList.contains('paused'))return;
+      ctx.save();ctx.shadowBlur=9;ctx.shadowColor='#8ee9d9';highlight(t);ctx.restore();
+    };
+    function tracer(x,y){dot(x,y,5,'#7fe0c7','#ffffff')}
     function draw(){
       const w=C.clientWidth,h=C.clientHeight;if(!w||!h)return;
       const d=Math.min(devicePixelRatio||1,2);C.width=Math.round(w*d);C.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle='#172229';ctx.fillRect(0,0,w,h);ctx.lineJoin='round';ctx.lineCap='round';
@@ -34,6 +44,12 @@
         const p=base(w,h);lastPanel=p;
         const [qx,qy]=point, q=[p.x+p.w*qx,p.y+p.h*(1-qy)];
         const neighbors=[...pts].sort((a,b)=>Math.hypot(a[0]-qx,a[1]-qy)-Math.hypot(b[0]-qx,b[1]-qy)).slice(0,settings.knn);
+        highlight=t=>{
+          neighbors.forEach(([a,b],i)=>{
+            const u=(t*.55+i/neighbors.length)%1;
+            dot(q[0]+(p.x+p.w*a-q[0])*u,q[1]+(p.y+p.h*(1-b)-q[1])*u,2.5,'#ecfff6');
+          });
+        };
         let votes=neighbors.filter(v=>v[2]===1).length;
         const a=neighbors.length-votes,b=votes, winner=b>a?1:0;
         for(const v of neighbors){
@@ -51,6 +67,10 @@
         const p=base(w,h),X=i=>p.x+i*p.w/(series.length-1),Y=v=>p.y+(1-v)*p.h,sigma=settings.kernel/100*(series.length-1);
         series.forEach((v,i)=>dot(X(i),Y(v),3.2,'#83a5ad'));
         const fitted=series.map((_,i)=>{let num=0,den=0;series.forEach((v,j)=>{const k=Math.exp(-((j-i)**2)/(2*sigma*sigma));num+=k*v;den+=k});return num/den});
+        highlight=t=>{
+          const i=t*6%(fitted.length-1),j=Math.floor(i);
+          tracer(X(i),Y(fitted[j]+(fitted[j+1]-fitted[j])*(i-j)));
+        };
         plot(fitted.map((v,i)=>[X(i),Y(v)]),'#a0d5cf',2.5);
         text('Observed samples',p.x,18,11);line(Math.min(w-116,175),14,Math.min(w-96,195),14,'#a0d5cf',2.5);
         text('Smoothed trend',w-16,18,11,'#a0d5cf','right');text('Time',p.x+p.w/2,h-10,12,'#a9c0ca','center');
@@ -62,6 +82,10 @@
           const den=a.reduce((s,x)=>s+x,0);return prob=a.map(v=>v/den)
         });
         const step=p.w/obs.length;
+        highlight=t=>{
+          const i=Math.floor(t*5)%obs.length,x=p.x+step*(i+.5);
+          line(x,p.y,x,p.y+p.h,'#99ead580',1.4);tracer(x,p.y+p.h*(.5-obs[i]*.41));
+        };
         post.forEach((pr,i)=>{const j=pr.indexOf(Math.max(...pr));ctx.fillStyle=bg[j];ctx.fillRect(p.x+step*i,p.y,step+.3,p.h)});
         plot(obs.map((v,i)=>[p.x+step*(i+.5),p.y+p.h*(.5-v*.41)]),'#e0eaee',1.7);
         obs.forEach((v,i)=>dot(p.x+step*(i+.5),p.y+p.h*(.5-v*.41),2.3,'#e0eaee'));
@@ -71,6 +95,10 @@
       } else {
         const n=settings.lstm,pad=18,step=(w-pad*2)/n,y=h*.42,bw=Math.min(64,step*.73),bh=47;
         const x=i=>pad+step*(i+.5);
+        highlight=t=>{
+          const u=(t*.26)%1;
+          tracer(x((n-1)*u),y-34);
+        };
         line(x(0),y-34,x(n-1),y-34,'#86a7b9',1.6);
         text('Cell memory',w/2,y-43,12,'#b7cbd2','center');
         for(let i=0;i<n;i++){
@@ -85,6 +113,7 @@
         text('Output',x(n-1),y-81,Math.min(11,bw*.18),'#f1d5a9','center');
         $('#lab-status').textContent=n+' historical inputs → recurrent state → next-step output.';
       }
+      still.width=C.width;still.height=C.height;still.getContext('2d').drawImage(C,0,0);
     }
     function select(next){
       active=next;
@@ -104,7 +133,7 @@
       if(e.key==='ArrowLeft')x=-.04;if(e.key==='ArrowRight')x=.04;if(e.key==='ArrowUp')y=.04;if(e.key==='ArrowDown')y=-.04;
       point=[clamp(point[0]+x),clamp(point[1]+y)];draw()
     });
-    new ResizeObserver(draw).observe(C);select('knn');
+    new ResizeObserver(draw).observe(C);select('knn');window.portfolioArt.register(C,'demo');
   }
   document.addEventListener('DOMContentLoaded',init);
 })();
