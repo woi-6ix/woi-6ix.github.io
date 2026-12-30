@@ -164,7 +164,7 @@
       <div class="paper-links">${link(notes+'ercot.ipynb','Notebook','notebook')}${link(aether+'/tree/main/ercot','Source & data')}${link("https://jxs-aether.vercel.app/#ercot","AETHER report","book")}</div>`
     },
     toronto:{
-      title:"Tail risk in electricity prices",
+      title:"Electricity price tail risk & FPGA inference",
       body:`<p class="lede">Toronto’s evening power spreads broke the three-sigma upper threshold nine times in 360 hours. A normal distribution fitted to those prices would put the count below one.</p>
       <h3>A one-hour exposure</h3>
       <p>For the Toronto virtual zone, I averaged the twelve five-minute real-time prices in each hour and subtracted the day-ahead price. Across 90 days the median spread was −9.42 CAD/MWh. On October 25, the hour ending at 18:00 reached +338.05 CAD/MWh.</p>

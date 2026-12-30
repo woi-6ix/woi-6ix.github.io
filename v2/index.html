@@ -102,12 +102,12 @@
       <article class="study" data-topics="power">
         <div class="mini" data-plot="toronto" aria-hidden="true"></div>
         <div class="study-text">
-          <div class="tag"><span>IESO</span><b> / </b>TORONTO</div>
-          <h3><a class="open" href="#memo/toronto">Tail risk in electricity prices</a></h3>
-          <p class="methods">Gaussian fit <span>·</span> Empirical tails <span>·</span> Python</p>
+          <div class="tag"><span>AETHER</span><b> / </b>IESO · TORONTO</div>
+          <h3><a class="open" href="#memo/toronto">Electricity price tail risk &amp; FPGA inference</a></h3>
+          <p class="methods">LC + HMM <span>·</span> Empirical tails <span>·</span> Tang Nano 9K FPGA</p>
         </div>
         <div class="actions">
-          <a class="read" href="#memo/toronto" aria-label="Read memo on tail risk in electricity prices"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Memo</a>
+          <a class="read" href="#memo/toronto" aria-label="Read memo on electricity price tail risk and FPGA inference"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Memo</a>
           <a class="source" href="https://github.com/woi-6ix/woi-6ix.github.io/blob/main/v2/toronto.ipynb" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>Notebook</a>
         </div>
       </article>
@@ -142,53 +142,24 @@
     <section id="methods" class="block" aria-labelledby="methods-heading">
       <div class="section-head"><h2 id="methods-heading">Methods &amp; code</h2></div>
       <article class="toolkit">
-        <h3>Quantitative models</h3>
-        <div>
-          <p class="stack">Lorentzian classification · k-NN / ANN · Gaussian HMMs · GARCH · Statistical kernel regression · LSTM · XGBoost · Prophet</p>
-          <p>Regime detection, volatility modelling, nonlinear forecasting, and sequence modelling for electricity prices and options signals.</p>
-          <div class="tool-links"><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine" target="_blank" rel="noopener">AETHER</a><a href="https://github.com/woi-6ix/KAIROS-Lorentzian-ML-Swing-Engine_JXS" target="_blank" rel="noopener">KAIROS</a><a href="https://github.com/woi-6ix/ARGUS-Live-Trading-Monitor_JXS" target="_blank" rel="noopener">ARGUS</a></div>
-        </div>
+        <h3>Quant models</h3>
+        <p>Lorentzian k-NN · HMM · GARCH · Kernel regression · LSTM · Monte Carlo · Black–Scholes · Block bootstrap</p>
       </article>
       <article class="toolkit">
         <h3>Machine learning</h3>
-        <div>
-          <p class="stack">XGBoost · PyTorch · Hugging Face Transformers / FinBERT · scikit-learn · TensorFlow / Keras</p>
-          <p>Gradient-boosted regression with lagged returns and sentiment, transformer-based financial NLP, and deep sequence-model research. TensorFlow/Keras is an additional framework for model exploration.</p>
-          <div class="tool-links"><a href="https://github.com/woi-6ix/IRIS_FinBERT_Console_JXS" target="_blank" rel="noopener">IRIS FinBERT</a><a href="https://github.com/woi-6ix/IRIS_FinBERT_Console_JXS/blob/main/requirements.txt" target="_blank" rel="noopener">Python dependencies</a><a href="https://github.com/woi-6ix/HELIOS_Options_Matrix_JXS" target="_blank" rel="noopener">HELIOS</a></div>
-        </div>
+        <p>XGBoost · PyTorch · FinBERT / Transformers · scikit-learn · TensorFlow / Keras (exploration)</p>
       </article>
       <article class="toolkit">
-        <h3>Financial engineering</h3>
-        <div>
-          <p class="stack">Monte Carlo · GBM · Ornstein–Uhlenbeck · Brownian bridges · Black–Scholes Greeks · Block bootstrap</p>
-          <p>Stochastic simulation, options sensitivity, empirical tail risk, time-ordered validation, transaction-cost analysis, Sharpe ratio and drawdown diagnostics.</p>
-          <div class="tool-links"><a href="#memo/toronto">Power tail-risk memo</a><a href="https://github.com/woi-6ix/woi-6ix.github.io/blob/main/v2/ercot.ipynb" target="_blank" rel="noopener">ERCOT notebook</a><a href="https://github.com/woi-6ix/HELIOS_Options_Matrix_JXS" target="_blank" rel="noopener">Options research</a></div>
-        </div>
+        <h3>Programming</h3>
+        <p>Python · NumPy · pandas · R · SQL · Pine Script · JavaScript · Jupyter · FPGA / Verilog</p>
       </article>
       <article class="toolkit">
         <h3>Power-market data</h3>
-        <div>
-          <p class="stack">IESO Public Reports · ERCOT market data / MIS · NOAA GEFS</p>
-          <p>Programmatic retrieval of day-ahead and real-time prices, hourly and sub-hourly settlement data, fuel generation, wind and solar forecasts, and nodal basis. Align forecast publication times to delivery and retain reproducible historical data extracts.</p>
-          <div class="tool-links"><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/tree/main/ercot" target="_blank" rel="noopener">ERCOT data &amp; ingestion code</a><a href="https://www.ieso.ca/en/power-data/data-directory" target="_blank" rel="noopener">IESO data</a><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/blob/main/ercot/weather.py" target="_blank" rel="noopener">NOAA forecast code</a></div>
-          <p class="tool-note"><strong>Additional data APIs for research:</strong> <a href="https://www.ercot.com/services/mdt/data-portal" target="_blank" rel="noopener">ERCOT Public API</a> (market reports), <a href="https://www.eia.gov/opendata/browser/electricity/rto/region-data" target="_blank" rel="noopener">EIA Open Data</a> (grid demand, generation, interchange), <a href="https://dataminer2.pjm.com/" target="_blank" rel="noopener">PJM Data Miner 2</a> (LMPs and grid data).</p>
-        </div>
+        <p><a href="https://www.ieso.ca/en/power-data/data-directory" target="_blank" rel="noopener">IESO</a> · <a href="https://www.ercot.com/services/mdt/data-portal" target="_blank" rel="noopener">ERCOT</a> · <a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/blob/main/ercot/weather.py" target="_blank" rel="noopener">NOAA GEFS</a> · Additional research: <a href="https://www.eia.gov/opendata/browser/electricity/rto/region-data" target="_blank" rel="noopener">EIA API</a> · <a href="https://dataminer2.pjm.com/" target="_blank" rel="noopener">PJM Data Miner 2</a></p>
       </article>
       <article class="toolkit">
-        <h3>Execution &amp; APIs</h3>
-        <div>
-          <p class="stack">Alpaca Trading API (paper) · Alpaca Market Data API · TradingView webhooks · REST / JSON · Yahoo Finance / RSS</p>
-          <p>Signal ingestion, broker acknowledgement and fill reconciliation, historical quote replay, order-state tracking and automated risk checks. Research and paper execution only.</p>
-          <div class="tool-links"><a href="https://github.com/woi-6ix/ARGUS-Live-Trading-Monitor_JXS" target="_blank" rel="noopener">ARGUS execution stack</a><a href="https://docs.alpaca.markets/us/docs/paper-trading" target="_blank" rel="noopener">Alpaca paper API</a><a href="https://github.com/woi-6ix/IRIS_FinBERT_Console_JXS" target="_blank" rel="noopener">Market data &amp; news</a></div>
-        </div>
-      </article>
-      <article class="toolkit">
-        <h3>Languages &amp; systems</h3>
-        <div>
-          <p class="stack">Python · NumPy · pandas · R · SQL / SQLite · Pine Script · JavaScript · Streamlit · Jupyter · Git · FPGA / Verilog</p>
-          <p>Reproducible research notebooks, data pipelines, event-driven services and fixed-point inference experiments on Tang Nano 9K hardware.</p>
-          <div class="tool-links"><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/tree/main/hardware" target="_blank" rel="noopener">FPGA source</a><a href="https://github.com/woi-6ix?tab=repositories" target="_blank" rel="noopener">All code repositories</a></div>
-        </div>
+        <h3>Trading systems</h3>
+        <p>Alpaca API (paper) · TradingView webhooks · REST / JSON · SQLite · Yahoo Finance · Streamlit</p>
       </article>
     </section>
     <section id="experience" class="block">
