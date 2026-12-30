@@ -9,7 +9,7 @@
   const aether = gh+"AETHER-Power-LC-Engine";
   const kairos = gh+"KAIROS-Lorentzian-ML-Swing-Engine_JXS";
   const argus = gh+"ARGUS-Live-Trading-Monitor_JXS";
-  const mint="#9af9ba", gray="#88948d";
+  const accent="#ffffff", gray="#919191";
   const icon = id=>'<svg aria-hidden="true" class="icon"><use href="#'+id+'"/></svg>';
   const link = (href,label,sym="git")=>'<a target="_blank" rel="noopener" href="'+href+'">'+icon(sym)+label+'</a>';
   const line=(d,c,w=1.2,attrs='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${attrs}/>`;
@@ -35,21 +35,20 @@
   }
   function thumbnail(kind){
     let svg="";
-    for(let j=0;j<4;j++)svg+=line("M1 "+(9+j*24)+"h180","#26332a",.85,'stroke-dasharray="2 4"');
+    for(let j=0;j<4;j++)svg+=line("M1 "+(9+j*24)+"h180","#303030",.85,'stroke-dasharray="2 4"');
     if(kind==="ercot"){
       const x=i=>2+178*i/(samples.rt.length-1), y=v=>81-(v+23)*.71;
       const profile=route(samples.rt,x,y);
-      svg+='<defs><linearGradient id="green-shade" x2="0" y2="1"><stop stop-color="#79f6a7" stop-opacity=".36"/><stop offset="1" stop-color="#79f6a7" stop-opacity="0"/></linearGradient></defs>';
-      svg+='<path d="'+profile+' L180 85 H2Z" fill="url(#green-shade)"/>';
-      svg+=line(route(samples.da,x,y),"#84918e",1.1)+line(profile,mint,1.13);
+      svg+='<path d="'+profile+' L180 85 H2Z" fill="#282828"/>';
+      svg+=line(route(samples.da,x,y),"#8e8e8e",1.1)+line(profile,accent,1.13);
     }else if(kind==="toronto"){
       const span=histogram(spreads,-110,350,10);
       const x=i=>2+i*178/span.length;
       span.forEach((n,i)=>{
-        if(n)svg+=rect(x(i),81-n*69/Math.max(...span),2.9,n*69/Math.max(...span),i>=26?mint:"#66cf94");
+        if(n)svg+=rect(x(i),81-n*69/Math.max(...span),2.9,n*69/Math.max(...span),i>=26?accent:"#777777");
       });
       const fitted=Array.from({length:151},(_,i)=>normal(i*460/150-110));
-      svg+=line(route(fitted,i=>2+178*i/150,v=>81-55*v/normal(mu)),"#d2efda",1.5);
+      svg+=line(route(fitted,i=>2+178*i/150,v=>81-55*v/normal(mu)),"#efefef",1.5);
     }else if(kind==="kairos"){
       // Illustrative sample and causal kernel smoother.
       const a=Array.from({length:70},(_,i)=>11*Math.sin(i/5)+7*Math.cos(i/3)+5*Math.sin(i*1.8)-.54*i);
@@ -60,18 +59,18 @@
       const x=i=>2+i*178/69, y=v=>62+v*1.14;
       let up=false;
       k.forEach((v,i)=>{
-        if(i&&v>k[i-1])svg+=rect(x(i)-2.5,7,2.6,74,"#112f20");
+        if(i&&v>k[i-1])svg+=rect(x(i)-2.5,7,2.6,74,"#242424");
       });
-      svg+=line(route(a,x,y),"#819089",1)+line(route(k,x,y),mint,1.7);
+      svg+=line(route(a,x,y),"#8c8c8c",1)+line(route(k,x,y),accent,1.7);
       k.forEach((v,i)=>{
-        if(i && (v>k[i-1])!==up){svg+=dot(x(i),y(v),2.3,"#e1ffe7");up=!up}
+        if(i && (v>k[i-1])!==up){svg+=dot(x(i),y(v),2.3,"#ffffff");up=!up}
       });
     }else{
       const points=[[5,66],[39,66],[39,45],[81,45],[81,25],[130,25],[130,12],[176,12]];
       const path=points.map(([x,y],i)=>(i?'L':'M')+x+' '+y).join(' ');
-      svg+=line("M39 66H81V72H130V51H176","#718578",1.35,'stroke-dasharray="3 4"')+line(path,mint,1.65);
-      for(const [x,y] of points.filter((_,i)=>i%2===0||i===7))svg+=dot(x,y,4,mint)+dot(x,y,2,"#0e1a12");
-      svg+=dot(176,51,3,"#84988a");
+      svg+=line("M39 66H81V72H130V51H176","#808080",1.35,'stroke-dasharray="3 4"')+line(path,accent,1.65);
+      for(const [x,y] of points.filter((_,i)=>i%2===0||i===7))svg+=dot(x,y,4,accent)+dot(x,y,2,"#171717");
+      svg+=dot(176,51,3,"#939393");
     }
     return '<svg viewBox="0 0 182 88" preserveAspectRatio="none">'+svg+'</svg>';
   }
@@ -99,7 +98,7 @@
     for(const s of $$(".study"))s.hidden=b.dataset.filter!=="all"&&!s.dataset.topics.split(" ").includes(b.dataset.filter);
   }));
   const gridText=(x,y,value,anchor="start")=>
-    `<text x="${x}" y="${y}" fill="#abb9af" font-size="12" font-family="DM,monospace" text-anchor="${anchor}">${value}</text>`;
+    `<text x="${x}" y="${y}" fill="#b5b5b5" font-size="12" font-family="DM,monospace" text-anchor="${anchor}">${value}</text>`;
   function chart(w,h,label,content){
     return `<svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${content}</svg>`;
   }
@@ -113,10 +112,10 @@
   const display=(v,n=2)=>(v<-.000001?'−':'')+((Math.round((Math.abs(v)+1e-8)*10**n))/(10**n)).toFixed(n);
   function replay(w){
     const x=i=>43+i*(w-57)/87, y=v=>10+(300-v)*.161;
-    const series=[['prices','Price only','#838d88'],['buy','Always buy','#e2e8e4'],['ensemble','Wind + solar',mint]];
+    const series=[['prices','Price only','#777777'],['buy','Always buy','#bcbcbc'],['ensemble','Wind + solar',accent]];
     let svg='';
     for(const tick of [-600,-300,0,300]){
-      svg+=line('M43 '+y(tick)+'H'+(w-13),tick===0?'#435046':'#243028',1)+gridText(36,y(tick)+4,display(tick,0),"end");
+      svg+=line('M43 '+y(tick)+'H'+(w-13),tick===0?'#4d4d4d':'#2d2d2d',1)+gridText(36,y(tick)+4,display(tick,0),"end");
     }
     const dates = w<345 ? [[1,"Oct 1"],[32,"Nov 1"],[87,"Dec 26"]] : [[1,"Oct 1"],[32,"Nov 1"],[62,"Dec 1"],[87,"Dec 26"]];
     for(const [i,d] of dates)svg+=gridText(x(i),211,d,i===87?"end":i===1?"start":"middle");
@@ -133,17 +132,17 @@
     const cutoff=mu+z*sd;
     let svg='';
     for(const n of [0,30,60,90].filter(n=>y(n)>0)){
-      svg+=gridText(26,y(n)+4,n,"end")+line('M34 '+y(n)+'H'+(w-14),'#26332b',1);
+      svg+=gridText(26,y(n)+4,n,"end")+line('M34 '+y(n)+'H'+(w-14),'#303030',1);
     }
     for(const n of [-100,0,100,200,300])svg+=gridText(x(n),198,display(n,0),"middle");
     bins.forEach((n,i)=>{
-      if(n)svg+=rect(x(min+i*size),y(n),(w-48)/bins.length-1,177-y(n),"#6fd898");
+      if(n)svg+=rect(x(min+i*size),y(n),(w-48)/bins.length-1,177-y(n),"#888888");
     });
     const curve=Array.from({length:181},(_,i)=>normal(min+i*(max-min)/180)*spreads.length*size);
-    svg+=line(route(curve,i=>x(min+i*(max-min)/180),y),"#ededf0",1.7);
-    svg+=line('M'+x(cutoff)+' 30V177',mint,1.5,'stroke-dasharray="4 3"');
+    svg+=line(route(curve,i=>x(min+i*(max-min)/180),y),"#ededed",1.7);
+    svg+=line('M'+x(cutoff)+' 30V177',accent,1.5,'stroke-dasharray="4 3"');
     svg+=gridText(x(cutoff),21,z.toFixed(1)+"σ","middle");
-    return chart(w,207,"Count of Toronto spreads by CAD per MWh, fitted normal reference and selected upper threshold",svg)+legend([["#6fd898","Hours per $10 bin"],["#ededf0","Normal fit"]]);
+    return chart(w,207,"Count of Toronto spreads by CAD per MWh, fitted normal reference and selected upper threshold",svg)+legend([["#888888","Hours per $10 bin"],["#ededed","Normal fit"]]);
   }
   const papers={
     ercot:{
