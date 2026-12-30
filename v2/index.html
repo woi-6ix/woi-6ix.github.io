@@ -35,7 +35,7 @@
     <div class="wrap bar">
       <a class="brand" href="#top" aria-label="Sathwik Juttada, home"><svg viewBox="0 0 38 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 22 8 12M10 26 20 6M20 22 28 6M30 18 34 10"/></g></svg>JXS</a>
       <nav id="nav" aria-label="Main">
-        <a href="#research">Research</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <a href="#research">Research</a><a href="#methods">Methods</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
       </nav>
       <a class="resume" href="https://drive.google.com/file/d/173aCj1vwpKpZl6wdUZQQkKvAyh-ps27S/view?usp=sharing" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Resume</a>
       <button class="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
@@ -139,6 +139,58 @@
       <div class="endline"><a href="https://github.com/woi-6ix?tab=repositories" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>All repositories</a></div>
       <noscript>JavaScript enables the model simulation, filters and research memos. Each repository and notebook opens independently.</noscript>
     </section>
+    <section id="methods" class="block" aria-labelledby="methods-heading">
+      <div class="section-head"><h2 id="methods-heading">Methods &amp; code</h2></div>
+      <article class="toolkit">
+        <h3>Quantitative models</h3>
+        <div>
+          <p class="stack">Lorentzian classification · k-NN / ANN · Gaussian HMMs · GARCH · Statistical kernel regression · LSTM · XGBoost · Prophet</p>
+          <p>Regime detection, volatility modelling, nonlinear forecasting, and sequence modelling for electricity prices and options signals.</p>
+          <div class="tool-links"><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine" target="_blank" rel="noopener">AETHER</a><a href="https://github.com/woi-6ix/KAIROS-Lorentzian-ML-Swing-Engine_JXS" target="_blank" rel="noopener">KAIROS</a><a href="https://github.com/woi-6ix/ARGUS-Live-Trading-Monitor_JXS" target="_blank" rel="noopener">ARGUS</a></div>
+        </div>
+      </article>
+      <article class="toolkit">
+        <h3>Machine learning</h3>
+        <div>
+          <p class="stack">XGBoost · PyTorch · Hugging Face Transformers / FinBERT · scikit-learn · TensorFlow / Keras</p>
+          <p>Gradient-boosted regression with lagged returns and sentiment, transformer-based financial NLP, and deep sequence-model research. TensorFlow/Keras is an additional framework for model exploration.</p>
+          <div class="tool-links"><a href="https://github.com/woi-6ix/IRIS_FinBERT_Console_JXS" target="_blank" rel="noopener">IRIS FinBERT</a><a href="https://github.com/woi-6ix/IRIS_FinBERT_Console_JXS/blob/main/requirements.txt" target="_blank" rel="noopener">Python dependencies</a><a href="https://github.com/woi-6ix/HELIOS_Options_Matrix_JXS" target="_blank" rel="noopener">HELIOS</a></div>
+        </div>
+      </article>
+      <article class="toolkit">
+        <h3>Financial engineering</h3>
+        <div>
+          <p class="stack">Monte Carlo · GBM · Ornstein–Uhlenbeck · Brownian bridges · Black–Scholes Greeks · Block bootstrap</p>
+          <p>Stochastic simulation, options sensitivity, empirical tail risk, time-ordered validation, transaction-cost analysis, Sharpe ratio and drawdown diagnostics.</p>
+          <div class="tool-links"><a href="#memo/toronto">Power tail-risk memo</a><a href="https://github.com/woi-6ix/woi-6ix.github.io/blob/main/v2/ercot.ipynb" target="_blank" rel="noopener">ERCOT notebook</a><a href="https://github.com/woi-6ix/HELIOS_Options_Matrix_JXS" target="_blank" rel="noopener">Options research</a></div>
+        </div>
+      </article>
+      <article class="toolkit">
+        <h3>Power-market data</h3>
+        <div>
+          <p class="stack">IESO Public Reports · ERCOT market data / MIS · NOAA GEFS</p>
+          <p>Programmatic retrieval of day-ahead and real-time prices, hourly and sub-hourly settlement data, fuel generation, wind and solar forecasts, and nodal basis. Align forecast publication times to delivery and retain reproducible historical data extracts.</p>
+          <div class="tool-links"><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/tree/main/ercot" target="_blank" rel="noopener">ERCOT data &amp; ingestion code</a><a href="https://www.ieso.ca/en/power-data/data-directory" target="_blank" rel="noopener">IESO data</a><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/blob/main/ercot/weather.py" target="_blank" rel="noopener">NOAA forecast code</a></div>
+          <p class="tool-note"><strong>Additional data APIs for research:</strong> <a href="https://www.ercot.com/services/mdt/data-portal" target="_blank" rel="noopener">ERCOT Public API</a> (market reports), <a href="https://www.eia.gov/opendata/browser/electricity/rto/region-data" target="_blank" rel="noopener">EIA Open Data</a> (grid demand, generation, interchange), <a href="https://dataminer2.pjm.com/" target="_blank" rel="noopener">PJM Data Miner 2</a> (LMPs and grid data).</p>
+        </div>
+      </article>
+      <article class="toolkit">
+        <h3>Execution &amp; APIs</h3>
+        <div>
+          <p class="stack">Alpaca Trading API (paper) · Alpaca Market Data API · TradingView webhooks · REST / JSON · Yahoo Finance / RSS</p>
+          <p>Signal ingestion, broker acknowledgement and fill reconciliation, historical quote replay, order-state tracking and automated risk checks. Research and paper execution only.</p>
+          <div class="tool-links"><a href="https://github.com/woi-6ix/ARGUS-Live-Trading-Monitor_JXS" target="_blank" rel="noopener">ARGUS execution stack</a><a href="https://docs.alpaca.markets/us/docs/paper-trading" target="_blank" rel="noopener">Alpaca paper API</a><a href="https://github.com/woi-6ix/IRIS_FinBERT_Console_JXS" target="_blank" rel="noopener">Market data &amp; news</a></div>
+        </div>
+      </article>
+      <article class="toolkit">
+        <h3>Languages &amp; systems</h3>
+        <div>
+          <p class="stack">Python · NumPy · pandas · R · SQL / SQLite · Pine Script · JavaScript · Streamlit · Jupyter · Git · FPGA / Verilog</p>
+          <p>Reproducible research notebooks, data pipelines, event-driven services and fixed-point inference experiments on Tang Nano 9K hardware.</p>
+          <div class="tool-links"><a href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/tree/main/hardware" target="_blank" rel="noopener">FPGA source</a><a href="https://github.com/woi-6ix?tab=repositories" target="_blank" rel="noopener">All code repositories</a></div>
+        </div>
+      </article>
+    </section>
     <section id="experience" class="block">
       <div class="section-head"><h2>Experience</h2></div>
       <article class="job"><p class="date">Present</p><div>
@@ -163,8 +215,7 @@
           <p>That question led me to power trading. I use probability, time series and numerical methods to study how forecasts translate into decisions. I’m continuing that work through a master’s in Applied AI at Northeastern University starting in spring 2027.</p>
           <dl>
             <dt>Research</dt><dd>Power spreads, volatility, regime changes</dd>
-            <dt>Methods</dt><dd>k-NN, hidden Markov models, kernel regression, Monte Carlo</dd>
-            <dt>Code</dt><dd>Python, NumPy, pandas, R, SQL, Pine Script, JavaScript</dd>
+            <dt>Methods &amp; code</dt><dd><a href="#methods">Quantitative models, machine learning and execution systems</a></dd>
           </dl>
         </div>
       </div>

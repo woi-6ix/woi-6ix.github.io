@@ -260,3 +260,18 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
 
 @media(min-width:851px) and (max-width:1190px){.sim-detail{display:none}.model{margin-right:auto}}
 @media(min-width:701px) and (max-width:850px){.sim-detail{display:block}}
+
+
+/* Methods and code: same two-column research index rhythm as the existing portfolio. */
+.toolkit{display:grid;grid-template-columns:var(--col) minmax(0,1fr);gap:var(--gap);padding:1.75rem 0;border-bottom:1px solid var(--line)}
+.toolkit h3{font:400 .9rem/1.55 var(--mono);color:var(--mint);letter-spacing:.01em}
+.toolkit .stack{font-weight:700;font-size:1.06rem;color:var(--fg);line-height:1.65;margin-bottom:.48rem}
+.toolkit p{color:var(--pale);line-height:1.7;max-width:52rem}
+.toolkit .tool-links{display:flex;flex-wrap:wrap;gap:.45rem 1.3rem;margin-top:.8rem;font-size:.9rem}
+.toolkit a{color:var(--mint);text-decoration:underline;text-underline-offset:.2em;text-decoration-color:#526657}
+.toolkit a:hover{text-decoration-color:var(--mint)}
+.toolkit .tool-note{font-size:.88rem;margin-top:.8rem;color:var(--soft)}
+.toolkit .tool-note strong{font-weight:400;color:var(--pale)}
+@media(max-width:1160px){nav{gap:clamp(.8rem,1.65vw,1.65rem)}.bar{gap:clamp(1rem,2.3vw,2rem)}}
+@media(max-width:850px){.toolkit{grid-template-columns:118px minmax(0,1fr);gap:1.5rem}}
+@media(max-width:700px){.toolkit{grid-template-columns:1fr;gap:.65rem;padding:1.45rem 0}.toolkit .stack{font-size:1rem}.toolkit .tool-links{gap:.5rem 1rem}}
