@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#050605">
+  <title>Sathwik Juttada — Quantitative Research</title>
+  <meta name="description" content="Sathwik Juttada’s quantitative research on electricity markets, options and trading systems. Research notes, reproducible notebooks and code.">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Inter_400Regular.woff">
+  <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Inter_700Bold.woff">
+  <link rel="stylesheet" href="site.css">
+  <script src="data.js" defer></script>
+  <script src="paths.js" defer></script>
+  <script src="research.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="git" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56l-.01-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.72 1.26 3.38.97.1-.75.4-1.26.73-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.47.12-3.07 0 0 .98-.31 3.2 1.19a11.26 11.26 0 0 1 5.81 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.3 5.73.41.36.78 1.07.78 2.16l-.02 3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="in" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.55 1.4H3.45A2 2 0 0 0 1.4 3.43v17.14a2 2 0 0 0 2.05 2.03h17.1a2 2 0 0 0 2.05-2.03V3.43a2 2 0 0 0-2.05-2.03ZM7.72 19.48H4.5V9.13h3.22v10.35ZM6.1 7.7a1.87 1.87 0 1 1 .02-3.74 1.87 1.87 0 0 1-.02 3.74Zm13.38 11.78h-3.22v-5.03c0-1.21-.03-2.75-1.68-2.75-1.68 0-1.94 1.3-1.94 2.66v5.12H9.42V9.13h3.09v1.42h.04c.43-.82 1.48-1.69 3.05-1.69 3.26 0 3.88 2.15 3.88 4.94Z"/></symbol>
+    <symbol id="rg" viewBox="0 0 24 24"><g fill="currentColor" stroke="none" font-family="Georgia,serif"><text x=".6" y="20" font-size="22">R</text><text x="14" y="10" font-size="11" font-weight="bold">G</text></g></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6M8.5 12H15M8.5 16H15"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9.6 4 5 3.5 2 4.5V20c3-1.1 7.5-.8 10 1 2.5-1.8 7-2.1 10-1V4.5C19 3.5 14.4 4 12 6Zm0 0v15"/></symbol>
+    <symbol id="notebook" viewBox="0 0 24 24"><rect x="5" y="2.5" width="15" height="19" rx="2"/><path d="M3 7h4M3 12h4M3 17h4M10 7h6M10 11h5"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M20.5 10A8.7 8.7 0 1 0 19 17M21 4v6h-6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.5" d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 3 21 12 6 21Z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5 19 19M5 19 19 5"/></symbol>
+    <symbol id="curve" viewBox="0 0 24 24"><path d="m1 15 5-5 3 4 6-8 3 5 5-4"/></symbol>
+  </svg>
+  <a class="skip" href="#research">Skip to research</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Sathwik Juttada, home"><svg viewBox="0 0 38 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M3 22 8 12M10 26 20 6M20 22 28 6M30 18 34 10"/></g></svg>JXS</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#research">Research</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="resume" href="https://drive.google.com/file/d/173aCj1vwpKpZl6wdUZQQkKvAyh-ps27S/view?usp=sharing" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#doc"/></svg>Resume</a>
+      <button class="menu" type="button" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div class="intro">
+        <p class="eyebrow">Quantitative research</p>
+        <h1 id="name">Sathwik Juttada<span>.</span></h1>
+        <p class="bio">I model electricity prices and build algorithms for options trading. I’m an incoming master’s student in Applied AI at Northeastern University.</p>
+        <div class="social">
+          <a href="https://github.com/woi-6ix" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+          <a href="https://www.linkedin.com/in/satya-sathwik-juttada-6ix/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a>
+          <a href="https://www.researchgate.net/profile/Satya-Sathwik-Juttada" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#rg"/></svg>ResearchGate</a>
+        </div>
+      </div>
+      <figure class="simulation" aria-label="Stochastic process simulator">
+        <div class="graph">
+          <canvas id="simulation" tabindex="0" role="img" aria-describedby="graphHelp" aria-label="Simulated price paths over 252 trading days"></canvas>
+          <div class="equation" aria-hidden="true" id="equation">dS<sub>t</sub> = μS<sub>t</sub> dt + σS<sub>t</sub> dW<sub>t</sub></div>
+          <output class="probe" hidden></output>
+        </div>
+        <figcaption>
+          <label class="model"><svg class="icon" aria-hidden="true"><use href="#curve"/></svg>
+            <span id="model-name">Geometric Brownian motion</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+            <select aria-label="Stochastic model" id="model">
+              <option value="gbm">Geometric Brownian motion</option>
+              <option value="ou">Ornstein–Uhlenbeck</option>
+              <option value="bridge">Brownian bridge</option>
+            </select>
+          </label>
+          <span class="sim-detail">128 simulated paths</span>
+          <button id="resample" aria-label="Resample paths" title="Resample paths"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg></button>
+          <button id="motion" aria-label="Pause animation" title="Pause animation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
+        </figcaption>
+        <span id="graphHelp" class="sr">Illustrative Monte Carlo paths starting at 100. Hover or use the left and right arrow keys to inspect the median and the 10th and 90th percentiles. Select a different process or resample to run again.</span>
+        <span id="announcer" class="sr" role="status"></span>
+      </figure>
+    </section>
+    <section id="research" class="block">
+      <div class="section-head">
+        <h2>Selected research</h2>
+        <div role="group" aria-label="Filter research" class="filters">
+          <button aria-pressed="true" data-filter="all">All</button>
+          <button aria-pressed="false" data-filter="power">Power</button>
+          <button aria-pressed="false" data-filter="options">Options</button>
+          <button aria-pressed="false" data-filter="systems">Systems</button>
+        </div>
+      </div>
+      <div class="studies">
+      <article class="study" data-topics="power">
+        <div class="mini" data-plot="ercot" aria-hidden="true"></div>
+        <div class="study-text">
+          <div class="tag"><span>AETHER</span><b> / </b>ERCOT</div>
+          <h3><a class="open" href="#memo/ercot">Wind, solar and Texas power spreads</a></h3>
+          <p class="methods">Lorentzian k-NN <span>·</span> Block bootstrap <span>·</span> Python</p>
+        </div>
+        <div class="actions">
+          <a class="read" href="#memo/ercot" aria-label="Read memo on wind, solar and texas power spreads"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Memo</a>
+          <a class="source" href="https://github.com/woi-6ix/AETHER-Power-LC-Engine/tree/main/ercot" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>Code</a>
+        </div>
+      </article>
+      <article class="study" data-topics="power">
+        <div class="mini" data-plot="toronto" aria-hidden="true"></div>
+        <div class="study-text">
+          <div class="tag"><span>IESO</span><b> / </b>TORONTO</div>
+          <h3><a class="open" href="#memo/toronto">Tail risk in electricity prices</a></h3>
+          <p class="methods">Gaussian fit <span>·</span> Empirical tails <span>·</span> Python</p>
+        </div>
+        <div class="actions">
+          <a class="read" href="#memo/toronto" aria-label="Read memo on tail risk in electricity prices"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Memo</a>
+          <a class="source" href="https://github.com/woi-6ix/woi-6ix.github.io/blob/main/v2/toronto.ipynb" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#notebook"/></svg>Notebook</a>
+        </div>
+      </article>
+      <article class="study" data-topics="options">
+        <div class="mini" data-plot="kairos" aria-hidden="true"></div>
+        <div class="study-text">
+          <div class="tag"><span>KAIROS</span><b> / </b>OPTIONS</div>
+          <h3><a class="open" href="#memo/kairos">Regime filters for intraday signals</a></h3>
+          <p class="methods">Kernel regression <span>·</span> Hidden Markov models <span>·</span> Pine&nbsp;Script</p>
+        </div>
+        <div class="actions">
+          <a class="read" href="#memo/kairos" aria-label="Read memo on regime filters for intraday signals"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Memo</a>
+          <a class="source" href="https://github.com/woi-6ix/KAIROS-Lorentzian-ML-Swing-Engine_JXS" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>Code</a>
+        </div>
+      </article>
+      <article class="study" data-topics="systems options">
+        <div class="mini" data-plot="argus" aria-hidden="true"></div>
+        <div class="study-text">
+          <div class="tag"><span>ARGUS</span><b> / </b>SYSTEMS</div>
+          <h3><a class="open" href="#memo/argus">Tracing option signals to broker fills</a></h3>
+          <p class="methods">Event logs <span>·</span> Paper execution <span>·</span> Python</p>
+        </div>
+        <div class="actions">
+          <a class="read" href="#memo/argus" aria-label="Read memo on tracing option signals to broker fills"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Memo</a>
+          <a class="source" href="https://github.com/woi-6ix/ARGUS-Live-Trading-Monitor_JXS" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>Code</a>
+        </div>
+      </article>
+      </div>
+      <div class="endline"><a href="https://github.com/woi-6ix?tab=repositories" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>All repositories</a></div>
+      <noscript>JavaScript enables the model simulation, filters and research memos. Each repository and notebook opens independently.</noscript>
+    </section>
+    <section id="experience" class="block">
+      <div class="section-head"><h2>Experience</h2></div>
+      <article class="job"><p class="date">Present</p><div>
+        <h3>AION Quant Labs</h3><p class="role">Founder &amp; CEO</p>
+        <p>I build models for day-ahead power markets and a paper trading system that tracks an options signal from the first price change to the broker’s fill.</p>
+      </div></article>
+      <article class="job"><p class="date">2024 – 2025</p><div>
+        <h3>Ontario Power Generation</h3><p class="role">Data Engineering Intern</p>
+        <p>I automated contract reporting for New Nuclear with Python and Power Automate, and built a tracker for changes in U.S. and Canadian energy trade policy.</p>
+      </div></article>
+      <article class="job"><p class="date">2023</p><div>
+        <h3>ATOMS Lab, University of Toronto</h3><p class="role">Machine Learning Researcher</p>
+        <p>I used causal forests and simulation to study environmental exposure and childhood leukemia in Windsor. I also co-authored <a href="https://doi.org/10.62492/sefijeea.v1i1.15" target="_blank" rel="noopener">a paper on teaching causal inference</a>.</p>
+      </div></article>
+    </section>
+    <section id="about" class="block">
+      <div class="section-head"><h2>About me</h2></div>
+      <div class="profile">
+        <img loading="lazy" src="portrait.jpg" alt="Sathwik Juttada" width="124" height="124">
+        <div>
+          <p>I studied chemical engineering at the University of Toronto, with a business minor and a focus on AI. At Ontario Power Generation, I started wondering how a change in the wind forecast affects the price of electricity delivered the next day.</p>
+          <p>That question led me to power trading. I use probability, time series and numerical methods to study how forecasts translate into decisions. I’m continuing that work through a master’s in Applied AI at Northeastern University starting in spring 2027.</p>
+          <dl>
+            <dt>Research</dt><dd>Power spreads, volatility, regime changes</dd>
+            <dt>Methods</dt><dd>k-NN, hidden Markov models, kernel regression, Monte Carlo</dd>
+            <dt>Code</dt><dd>Python, NumPy, pandas, R, SQL, Pine Script, JavaScript</dd>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="block">
+      <h2>Contact</h2>
+      <p>I’d be glad to talk about energy markets, systematic trading or the results here.</p>
+      <div class="social">
+        <a href="https://www.linkedin.com/in/satya-sathwik-juttada-6ix/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#in"/></svg>LinkedIn</a>
+        <a href="https://github.com/woi-6ix" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#git"/></svg>GitHub</a>
+        <a href="https://www.researchgate.net/profile/Satya-Sathwik-Juttada" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#rg"/></svg>ResearchGate</a>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Sathwik Juttada</span><a href="https://woi-6ix.github.io/" target="_blank" rel="noopener">Portfolio V1</a><a href="#top">Back to top</a></footer>
+  <dialog id="memo" aria-labelledby="memo-heading">
+    <div class="memo-bar"><span class="tag" id="memo-label"></span><button aria-label="Close memo" id="close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button></div>
+    <div id="paper"></div>
+  </dialog>
+</body>
+</html>
