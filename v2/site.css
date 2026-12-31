@@ -3,7 +3,7 @@
 @font-face{font-family:DM;src:url(fonts/DMMono_400Regular.woff) format("woff");font-display:swap}
 @font-face{font-family:Space;src:url(fonts/SpaceGrotesk_700Bold.woff) format("woff");font-weight:700;font-display:swap}
 :root{
-  color-scheme:dark; --bg:#050605; --fg:#f5f6f5; --pale:#c2c6c4; --soft:#9baca3;
+  color-scheme:dark; --bg:#000000; --fg:#f5f6f5; --pale:#c2c6c4; --soft:#9baca3;
   --mint:#99f6ba; --line:#232724; --mono:DM,"SFMono-Regular",Consolas,monospace;
   --col:clamp(145px,14vw,184px); --gap:clamp(28px,3.3vw,52px);
   background:var(--bg);color:var(--fg);font:100%/1.55 Inter,Arial,sans-serif;scroll-behavior:smooth;
@@ -51,7 +51,7 @@ h1 span{color:var(--mint)}
 .simulation{min-width:0}
 .graph{height:clamp(280px,22.4vw,326px);position:relative}
 #simulation{width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
-.equation{position:absolute;left:2.65%;top:5%;color:#d5e5d9;font:italic clamp(17px,1.52vw,22px)/1.4 "Times New Roman",serif;letter-spacing:.012em;pointer-events:none;text-shadow:0 0 8px #050605,0 0 8px #050605}
+.equation{position:absolute;left:2.65%;top:5%;color:#d5e5d9;font:italic clamp(17px,1.52vw,22px)/1.4 "Times New Roman",serif;letter-spacing:.012em;pointer-events:none;text-shadow:0 0 8px #000000,0 0 8px #000000}
 .graph:has(.probe:not([hidden])) .equation{visibility:hidden}
 .equation sub{font-size:66%;vertical-align:-.24em}
 figcaption{height:2.35rem;margin:.92rem .1rem 0 .55rem;gap:.45rem}
@@ -64,7 +64,7 @@ figcaption{height:2.35rem;margin:.92rem .1rem 0 .55rem;gap:.45rem}
 figcaption button,.memo-bar button,.menu{height:2.12rem;width:2.12rem;border:1px solid #2c332e;color:var(--pale);border-radius:6px}
 figcaption button{font-size:.86rem}
 figcaption button:hover,.memo-bar button:hover,.menu:hover{border-color:#526657;background:#101511;color:var(--mint)}
-.probe{position:absolute;pointer-events:none;padding:.52rem .66rem;background:#0c120ef7;border:1px solid #38493e;box-shadow:0 4px 18px #05060566;border-radius:5px;font-size:.76rem;line-height:1.6;white-space:pre;color:#e1efe5;min-width:112px;top:10px}
+.probe{position:absolute;pointer-events:none;padding:.52rem .66rem;background:#0c120ef7;border:1px solid #38493e;box-shadow:0 4px 18px #00000066;border-radius:5px;font-size:.76rem;line-height:1.6;white-space:pre;color:#e1efe5;min-width:112px;top:10px}
 /* Research index */
 .hero,.study,.section-head,.job,.profile,#contact{border-bottom:1px solid var(--line)}
 .section-head{justify-content:space-between;padding:2.65rem 0 1.55rem}
@@ -307,3 +307,14 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
 @media(min-width:851px) and (max-width:990px){.simulation .sim-detail{display:none}.chart-foot{flex-wrap:wrap}.chart-foot #strip-label{max-width:none}}
 @media(max-width:540px){.chart-foot{margin-top:.24rem}.probe{font-size:.69rem}.simulation .model{gap:.33rem}}
 @media(max-width:396px),(min-width:851px) and (max-width:990px){.key-sim:after{content:"(sim.)";color:#a3c5ad}}
+
+#ring{position:fixed;top:0;left:0;width:30px;height:30px;border:1px solid #99f6bab8;border-radius:50%;pointer-events:none;z-index:15;transition:transform .09s ease-out}
+.explorer{min-width:0}
+.views{display:flex;gap:1.2rem;margin:0 0 .5rem .65rem;font: .81rem var(--mono);color:#9ba89f}
+.views button{padding:.4rem 0;border-bottom:1px solid transparent}
+.views [aria-pressed=true]{color:var(--mint);border-color:currentColor}
+#land{display:block;width:100%;height:clamp(260px,24vw,350px);touch-action:pan-y;cursor:grab}
+#land:active{cursor:grabbing}
+#surface figcaption{justify-content:space-between;font-size:.9rem;margin-top:0}
+#surface p{color:#98aba0;font:.76rem/1.6 var(--mono);margin:.1rem .65rem}
+@media(max-width:850px){.explorer{margin-top:2rem}.explorer .simulation{margin-top:1rem}}

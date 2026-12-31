@@ -1,6 +1,6 @@
-# Sathwik Juttada · Quantitative research
+# JXS Quant Portfolio
 
-[Portfolio V2](https://woi-6ix.github.io/v2/) · [Portfolio V1](https://woi-6ix.github.io/) · [V1 source](https://github.com/woi-6ix/woi-6ix.github.io/tree/v1)
+[Live portfolio](https://jxs-quant-portfolio.vercel.app/) · [GitHub Pages](https://woi-6ix.github.io/v2/)
 
 A static portfolio for power markets, options research and trading systems. To preview both versions, run `python3 -m http.server 8000` from the repository root and open [localhost:8000/v2/](http://localhost:8000/v2/). The site has no build step or external JavaScript dependencies.
 
@@ -39,3 +39,9 @@ Run `node scenario-model.test.cjs` from this directory to verify determinism, so
 - [research.js](research.js) contains shareable memos, filters and SVG charts. The two electricity thumbnails use the published samples. The KAIROS and ARGUS thumbnails are schematic.
 - [data.js](data.js) holds the daily replay results, ERCOT hourly prices and Toronto spread observations. The page works without additional data requests.
 - [site.css](site.css) and [fonts](fonts/) contain responsive styles and local Latin font subsets with their SIL Open Font Licenses.
+
+## Blender surface
+
+Price paths opens first. The 3D surface shows a fixed Toronto simulation (seed 2197) independent of chart resampling. Each row represents one evening delivery hour, starting December 6 at the back and ending December 22 at the front. Height represents relative density with a Gaussian kernel of bandwidth 6 CAD/MWh and five smoothing passes. Drag or use the arrow keys to rotate.
+
+From this directory with Blender 4.3 and Node available, run `blender -b -P blender/surface.py` to regenerate the editable Blender scene and browser mesh.

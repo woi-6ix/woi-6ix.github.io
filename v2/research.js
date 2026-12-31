@@ -247,7 +247,7 @@
     if($("#threshold"))$("#threshold").oninput=redraw;
     redraw();
   }
-  $$(".study a[href^='#memo/'], #chart-caption").forEach(a=>{
+  $$(".study a[href^='#memo/'], #chart-caption, #surface a").forEach(a=>{
     a.addEventListener("click",e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
