@@ -318,3 +318,8 @@ dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
 #surface figcaption{justify-content:space-between;font-size:.9rem;margin-top:0}
 #surface p{color:#98aba0;font:.76rem/1.6 var(--mono);margin:.1rem .65rem}
 @media(max-width:850px){.explorer{margin-top:2rem}.explorer .simulation{margin-top:1rem}}
+@media(max-width:600px){
+  #contact .social{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem}
+  #contact .social a{justify-content:flex-start;min-height:44px;margin:0}
+  #contact .social a:before{display:none}
+}
