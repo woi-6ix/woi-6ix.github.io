@@ -1,196 +1,228 @@
-/* Stochastic process demonstration. No market data enters these paths.
-   All three views use the same standard normal increments until resampled. */
+/* Presentation and accessible controls for the project-specific scenario models. */
 (() => {
   "use strict";
-  const $ = (s) => document.querySelector(s);
-  const plot = $("#simulation"), ctx = plot.getContext("2d");
-  const base = document.createElement("canvas"), pen = base.getContext("2d");
-  const model = $("#model"), motion = $("#motion"), tip = $(".probe");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const N = 128, T = 252, dt = 1/T, start = 100;
-  const equations = {
-    gbm: "dS<sub>t</sub> = μS<sub>t</sub> dt + σS<sub>t</sub> dW<sub>t</sub>",
-    ou: "dX<sub>t</sub> = θ (μ − X<sub>t</sub>) dt + σ dW<sub>t</sub>",
-    bridge: "X<sub>t</sub> = 100 + 28(W<sub>t</sub> − tW<sub>1</sub>)"
-  };
-  const parameters = {
-    gbm: "S₀ = 100, μ = 0.04, σ = 0.18",
-    ou: "X₀ = 100, θ = 4, μ = 100, σ = 28",
-    bridge: "100 + 28 Bₜ, fixed endpoints"
-  };
-  let seed = 2197, paths, featured, lo, hi, step, x, y, width, height, right, bottom;
-  let active = !reduced.matches, visible = false, frame = 0, last = 0, elapsed = 0, at = null;
-  function gaussianStream(s) {
-    // A fixed first draw makes the demonstration repeatable.
-    function uniform() {
-      s = (Math.imul(1664525, s) + 1013904223) >>> 0;
-      return (s + .5) / 4294967296;
+  const $=s=>document.querySelector(s);
+  const plot=$("#simulation"), ctx=plot.getContext("2d");
+  const base=document.createElement("canvas"), pen=base.getContext("2d");
+  const model=$("#model"), motion=$("#motion"), tip=$(".probe");
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+  const configs={
+    toronto:{
+      label:"AETHER · Toronto", title:"Toronto · Real-time − day-ahead",
+      desc:"LC + HMM scenario replay", sheet:"AETHER’s recorded LC + HMM forecasts, pressure probabilities and price spreads. Earlier errors from Nov 26–Dec 5 drive simulations for four evening hours each day from Dec 6–22, 2026. Simulated errors mean-revert within a day with occasional empirical shocks.",
+      equation:"ΔP<sub>t</sub> = ½(LC<sub>t</sub> + μ<sub>z,t</sub>) + ε<sub>t</sub>",
+      legend:"HMM · high pressure",source:"Mean reversion + jumps",ref:"#memo/toronto"
+    },
+    ercot:{
+      label:"AETHER · ERCOT",title:"ERCOT West · Real-time − day-ahead",
+      desc:"Weather-driven scenario replay",sheet:"AETHER’s wind and solar LC forecasts and historical price spreads. Earlier errors from Oct 1–Nov 29 drive simulations for three hours each day from Nov 30 to Dec 26, 2026. Simulated errors mean-revert within a day with occasional empirical shocks.",
+      equation:"ΔP<sub>t</sub> = LC<sub>t</sub>(wind, solar, P) + ε<sub>t</sub>",
+      source:"Mean reversion + jumps",ref:"#memo/ercot"
+    },
+    kairos:{
+      label:"KAIROS · HMM",title:"Synthetic intraday regime paths",
+      desc:"3-state Gaussian HMM",sheet:"A synthetic illustration of KAIROS’s Gaussian HMM forward-filtering method. It uses fixed illustrative return parameters, with no historical market data, trade signals or strategy returns.",
+      equation:"α<sub>t,j</sub> ∝ p(r<sub>t</sub> | z<sub>t</sub>=j) ∑<sub>i</sub> α<sub>t−1,i</sub> A<sub>ij</sub>",
+      legend:"Bear · Flat · Bull",source:"Synthetic returns",ref:"#memo/kairos"
     }
-    return () => Math.sqrt(-2*Math.log(uniform())) * Math.cos(2*Math.PI*uniform());
-  }
+  };
+  const colors={forecast:"#d2d9d4",low:"#344b3e",neutral:"#657b6d",high:"#91eaa9"};
+  const N=scenarioModel.N;
+  let result, cfg, featured, width,height,right,bottom,top,stripY,stripH,lo,hi,step,x,y,T;
+  let seed=2197,active=!reduced.matches,visible=false,frame=0,last=0,elapsed=0,at=null;
+  function signed(v,dec=1){return (v<0?"−":"")+Math.abs(v).toFixed(dec)}
+  function dateLabel(str){const d=new Date(str+"T12:00:00Z");return d.toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"})}
   function simulate() {
-    const normal = gaussianStream(seed), process = model.value;
-    const reversion = Math.exp(-4*dt), sd = 28*Math.sqrt((1-reversion*reversion)/8);
-    paths = Array.from({length:N}, () => {
-      const p = [start];
-      for(let k=1;k<=T;k++){
-        const z = normal(), prev = p[k-1];
-        if(process === "gbm") p.push(prev*Math.exp((.04-.18**2/2)*dt + .18*Math.sqrt(dt)*z));
-        else if(process === "ou") p.push(100 + (prev-100)*reversion + sd*z);
-        else p.push(prev+28*Math.sqrt(dt)*z);
-      }
-      if(process === "bridge"){
-        const drift = p[T]-start;
-        for(let k=1;k<=T;k++) p[k] -= drift*k/T;
-      }
-      return p;
-    });
-    const sortAt = process === "bridge" ? T/2 : T;
-    paths.sort((a,b) => a[sortAt]-b[sortAt]);
-    const min = Math.min(...paths.map(p=>Math.min(...p))), max = Math.max(...paths.map(p=>Math.max(...p)));
-    step = max-min > 82 ? 20 : 10;
-    lo = Math.floor((min-1)/step)*step;
-    hi = Math.ceil((max+1)/step)*step;
-    featured = [1,20,43,72,99,119,126].map(i=>paths[i]);
-    const name = model.selectedOptions[0].textContent;
-    $("#model-name").textContent = name;
-    $("#equation").innerHTML = equations[process];
-    plot.setAttribute("aria-label", name + ". 128 simulated paths over 252 days. "+parameters[process]);
-    $(".model").title = "Change model · " + parameters[process];
-    $("#announcer").textContent = name + ". Simulated 128 paths. " + parameters[process];
-    clearProbe();
-    render();
+    const kind=model.value;
+    cfg=configs[kind];
+    result=scenarioModel.simulate(kind,scenarioData,seed);
+    T=result.points.length-1;
+    // Choose sample paths by terminal rank so individual trajectories are
+    // visible. The shaded band uses quantiles of all 128 independent paths.
+    const ranked=[...result.paths].sort((a,b)=>a[T]-b[T]);
+    featured=[.05,.18,.36,.58,.77,.94].map(q=>ranked[Math.round(q*(N-1))]);
+    if(kind==="kairos")featured=[result.trace,...featured.slice(1)];
+    const values=[...result.paths.flat(),...(result.actual||[]),...(result.forecast||[])];
+    const min=Math.min(...values),max=Math.max(...values), span=Math.max(1,max-min);
+    const raw=span/5.6, magnitude=10**Math.floor(Math.log10(raw));
+    step=([1,2,2.5,5,10].find(v=>v*magnitude>=raw)||10)*magnitude;
+    lo=min-.038*span; hi=max+.045*span;
+    $("#model-name").textContent=cfg.label;
+    $("#chart-title").textContent=cfg.title;
+    $("#chart-meta").textContent=kind==="kairos"?"Indexed price · 80 synthetic bars":kind==="toronto"?"CAD/MWh · HE17–20 EST · Dec 2026":"USD/MWh · HE13–15 CT · 2026";
+    $("#equation").innerHTML=cfg.equation;
+    $("#chart-caption").textContent=cfg.source;
+    $("#chart-caption").title=cfg.sheet;
+    $("#chart-caption").href=cfg.ref;
+    $("#strip-label").textContent=cfg.legend||"";
+    $("#strip-label").classList.toggle("regimes",kind==="kairos");
+    if(kind==="kairos") $("#strip-label").innerHTML="<span>Bear</span><span>Flat</span><span>Bull</span>";
+    $("#chart-caption").setAttribute("aria-label","Read "+cfg.label+" memo · "+cfg.source);
+    $(".sim-detail").textContent=N+" simulations";
+    $("#strip-label").hidden=!cfg.legend;
+    $("#actual-key").hidden=!result.actual;
+    $("#forecast-key").textContent=result.forecast?"Forecast":"Selected path";
+    $("#graphHelp").textContent=cfg.sheet+" Hover, tap, or use the left and right arrow keys to inspect hours and P10, P50, P90. Use the model menu to switch and resample to generate another scenario.";
+    plot.setAttribute("aria-label",cfg.title+", "+N+" simulated paths. "+cfg.sheet);
+    $(".model").title="Change project simulation";
+    $("#announcer").textContent=cfg.title+". "+cfg.desc+". "+N+" simulated paths.";
+    at=null;tip.hidden=true;elapsed=0;render();sync();
   }
-  function line(c, p, begin, end, color, thickness) {
-    c.strokeStyle = color; c.lineWidth = thickness;
-    c.beginPath();
-    for(let j=begin;j<=end;j++) c.lineTo(x(j),y(p[j]));
+  function line(c,p,begin,end,color,thickness){
+    c.strokeStyle=color;c.lineWidth=thickness;c.beginPath();
+    for(let j=begin;j<=end;j++)c.lineTo(x(j),y(p[j]));
     c.stroke();
   }
-  function dot(c, px, py, r, fill, glow=0) {
-    if(glow){c.shadowColor="#69efa4"; c.shadowBlur=glow}
-    c.fillStyle=fill;c.beginPath();c.arc(px,py,r,0,Math.PI*2);c.fill();
-    c.shadowBlur=0;
+  function dot(c,px,py,r,fill,glow=0){
+    if(glow){c.shadowColor="#79efa1";c.shadowBlur=glow}
+    c.fillStyle=fill;c.beginPath();c.arc(px,py,r,0,Math.PI*2);c.fill();c.shadowBlur=0;
+  }
+  function band(){
+    pen.fillStyle="#78f6a918";pen.beginPath();
+    result.bands.forEach((b,i)=>pen.lineTo(x(i),y(b[2])));
+    for(let i=T;i>=0;i--)pen.lineTo(x(i),y(result.bands[i][0]));
+    pen.closePath();pen.fill();
+  }
+  function strip(){
+    if(!result.strip&&!result.posterior)return;
+    const w=(right-x(0))/T;
+    for(let i=0;i<=T;i++){
+      const a=Math.max(x(0),x(i)-w/2),b=Math.min(right,x(i)+w/2),dx=b-a+.1;
+      if(result.strip){
+        const p=result.strip[i];
+        pen.fillStyle="#23402d";pen.fillRect(a,stripY,dx,stripH);
+        pen.fillStyle="#8df5af";pen.globalAlpha=.22+.63*p;
+        pen.fillRect(a,stripY+stripH*(1-p),dx,stripH*p);pen.globalAlpha=1;
+      }else{
+        const post=result.posterior[i];
+        let h=0;
+        for(const [k,c] of [[0,colors.low],[1,colors.neutral],[2,colors.high]]){
+          const sh=post[k]*stripH;
+          pen.fillStyle=c;pen.fillRect(a,stripY+stripH-h-sh,dx,sh);h+=sh;
+        }
+      }
+    }
   }
   function render() {
-    const dpr = Math.min(devicePixelRatio || 1,2);
-    width=plot.clientWidth; height=plot.clientHeight;
-    if(width<2 || !paths) return;
-    for(const sheet of [base,plot]){
-      sheet.width=Math.round(width*dpr);sheet.height=Math.round(height*dpr);
-    }
+    if(!result)return;
+    const dpr=Math.min(devicePixelRatio||1,2);
+    width=plot.clientWidth;height=plot.clientHeight;if(width<2||height<2)return;
+    for(const canvas of [base,plot]){canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr)}
     pen.setTransform(dpr,0,0,dpr,0,0);ctx.setTransform(dpr,0,0,dpr,0,0);
-    const left = 14, top = 11, tight=width<450;
-    right=width-(tight?36:43);bottom=height-27;
-    x = j=> left+(right-left)*j/T;
-    y = v=> top+(hi-v)/(hi-lo)*(bottom-top);
-    pen.font='12px DM, monospace';
-    pen.textBaseline="middle";
-    pen.setLineDash([2,4]);
-    pen.lineWidth=1;
-    pen.textAlign="right";
-    for(let j=lo;j<=hi;j+=step) {
-      pen.strokeStyle=j===100?"#3a4b40":"#202a23";
-      pen.beginPath();pen.moveTo(left,y(j));pen.lineTo(right,y(j));pen.stroke();
-      pen.fillStyle=j===100?"#a6bfae":"#839188";
-      pen.fillText(j,width-2,y(j));
+    const tight=width<450,left=12;right=width-(tight?34:42);
+    top=9;stripH=result.posterior?17:9;
+    bottom=height-27-(result.strip||result.posterior?stripH+9:0);
+    stripY=bottom+7;
+    x=i=>left+(right-left)*i/T;
+    y=v=>top+(hi-v)/(hi-lo)*(bottom-top);
+    pen.font=(tight?11:12)+"px DM, monospace";
+    pen.textBaseline="middle";pen.textAlign="right";pen.lineWidth=1;
+    for(let v=Math.ceil(lo/step)*step;v<=hi+1e-8;v+=step){
+      pen.strokeStyle=Math.abs(v)<1e-6?"#4a6252":"#252d28";
+      pen.setLineDash(Math.abs(v)<1e-6?[]:[2,4]);pen.beginPath();
+      pen.moveTo(left,y(v));pen.lineTo(right,y(v));pen.stroke();
+      pen.fillStyle="#84948a";pen.fillText(signed(v,step%1?1:0),width-1,y(v));
     }
-    for(let j=0;j<=T;j+=63) {
-      pen.strokeStyle="#232d26";
-      pen.beginPath();pen.moveTo(x(j),top);pen.lineTo(x(j),bottom);pen.stroke();
-      pen.fillStyle="#89948c";pen.textAlign="center";
-      pen.fillText(j===252?"252d":j,x(j),height-7);
+    const ticks=[];
+    const maxTicks=tight?3:5;
+    if(result.kind==="kairos"){
+      for(let i=0;i<maxTicks;i++){const k=Math.round(T*i/(maxTicks-1));ticks.push([k,k===T?k+" bars":String(k)])}
+    }else{
+      const dayStarts=result.points.map((r,i)=>i===0||r.date!==result.points[i-1].date?i:null).filter(i=>i!==null);
+      for(let j=0;j<maxTicks;j++){const i=j===maxTicks-1?T:dayStarts[Math.round((dayStarts.length-1)*j/(maxTicks-1))];ticks.push([i,dateLabel(result.points[i].date)])}
     }
-    pen.setLineDash([]);
-    pen.lineJoin="round";
-    const tints = ["#62f79b39","#7ff6ad35","#8fffc43a","#54eb9b33","#5be59842","#78dba536"];
-    for(let i=0;i<N;i++){
-      const p=paths[i];
-      line(pen,p,0,T,tints[i%tints.length],tight?.72:.83);
-      if(model.value!=="bridge")dot(pen,right,y(p[T]),1.06,"#76fba775");
+    for(const [i,label] of ticks){
+      pen.strokeStyle="#26342a";pen.setLineDash([2,4]);pen.beginPath();pen.moveTo(x(i),top);pen.lineTo(x(i),bottom);pen.stroke();
+      pen.textAlign=i===0?"left":i===T?"right":"center";pen.fillStyle="#89948c";
+      pen.fillText(label,x(i),height-6);
     }
-    featured.forEach((p,i)=>{
-      const strong = i===5 || i===1;
-      const color = strong?"#adffcbf5":i===3?"#6aff9dbd":"#75f1a49c";
-      line(pen,p,0,T,color,strong?1.35:1.04);
-      dot(pen,right,y(p[T]),strong?2.9:1.9,strong?"#c6ffda":"#76e79f",strong?7:0);
-    });
-    dot(pen,left,y(start),7,"#8dffc026");
-    dot(pen,left,y(start),3.55,"#bcffd2",9);
+    pen.setLineDash([]);pen.lineJoin="round";
+    band();
+    // Faint individual paths remain visible behind the brighter model lines.
+    for(const p of result.paths)line(pen,p,0,T,"#72dca308",.75);
+    for(const p of featured)line(pen,p,0,T,"#7efcaf55",1);
+    line(pen,result.bands.map(b=>b[1]),0,T,"#8df6aff0",1.7);
+    if(result.actual){
+      line(pen,result.forecast,0,T,colors.forecast,1.15);
+      pen.setLineDash([3,3]);line(pen,result.actual,0,T,"#f5faf5e0",1.4);pen.setLineDash([]);
+      const peak=result.actual.indexOf(Math.max(...result.actual));
+      const px=x(peak),py=y(result.actual[peak]);
+      dot(pen,px,py,3,"#f4fff8",5);
+      if(result.kind==="toronto"&&py>top+32){
+        const txt="Observed +"+signed(result.actual[peak],2);
+        pen.textAlign="center";pen.fillStyle="#dcebe2";pen.strokeStyle="#84948a";
+        pen.beginPath();pen.moveTo(px,py-6);pen.lineTo(px,py-19);pen.stroke();
+        pen.fillText(txt,px,py-28);
+      }
+    }else line(pen,result.trace,0,T,"#edf8f0ca",1.3);
+    strip();
     draw();
   }
-  function quantiles(k){
-    const a=paths.map(p=>p[k]).sort((a,b)=>a-b);
-    return [.1,.5,.9].map(q=>{
-      const n=(a.length-1)*q, i=Math.floor(n);
-      return a[i]+(a[i+1]-a[i])*(n-i);
-    });
-  }
   function draw(){
-    if(!x || !width)return;
-    ctx.clearRect(0,0,width,height);
-    ctx.drawImage(base,0,0,width,height);
+    if(!x||!width)return;
+    ctx.clearRect(0,0,width,height);ctx.drawImage(base,0,0,width,height);
     if(at!==null){
-      const px=x(at), marks=quantiles(at);
-      ctx.strokeStyle="#b4ecc498";ctx.lineWidth=1;
-      ctx.beginPath();ctx.moveTo(px,10);ctx.lineTo(px,bottom);ctx.stroke();
-      for(const v of marks)dot(ctx,px,y(v),3.5,"#d5ffdf",5);
+      const px=x(at), p=result.points[at], marks=result.bands[at];
+      ctx.strokeStyle="#b6dfc585";ctx.lineWidth=1;
+      ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.stroke();
+      for(const v of marks)dot(ctx,px,y(v),3.1,"#bdffcf",5);
+      if(result.forecast)dot(ctx,px,y(p.forecast),3.2,"#f4f6f4");
+      if(result.actual)dot(ctx,px,y(p.actual),3.2,"#c8d6ce");
       return;
     }
     if(!active)return;
+    // Animate a restrained scan over the already estimated paths.
+    const t=(elapsed/13500)%1, j=Math.min(T-1,Math.floor(t*T)), f=t*T-j;
+    const px=x(t*T);
+    ctx.strokeStyle="#8af3a943";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(px,top);ctx.lineTo(px,bottom);ctx.stroke();
     featured.forEach((p,i)=>{
-      const t=(elapsed/(12200+i*630)+.136*i+.047)%1, j=Math.floor(t*T), weight=t*T-j;
-      const py=y(p[j]*(1-weight)+p[j+1]*weight);
-      line(ctx,p,Math.max(0,j-8),j,"#b1ffc99f",1.35);
-      dot(ctx,x(t*T),py,2.35,"#e1ffe6",8);
+      const py=y(p[j]*(1-f)+p[j+1]*f);
+      const begin=Math.max(0,j-3);
+      ctx.strokeStyle="#aaffc681";ctx.lineWidth=1.35;ctx.lineJoin="round";
+      ctx.beginPath();ctx.moveTo(x(begin),y(p[begin]));
+      for(let m=begin+1;m<=j;m++)ctx.lineTo(x(m),y(p[m]));
+      ctx.lineTo(px,py);ctx.stroke();
+      dot(ctx,px,py,i%2===0?2.8:2.1,"#d0ffda",i%2===0?6:2);
     });
+    dot(ctx,px,y(result.bands[j][1]*(1-f)+result.bands[j+1][1]*f),2.6,"#c7ffda",7);
   }
-  function tick(now){
-    if(now-last>33){
-      elapsed+=Math.min(now-last,80);last=now;draw();
-    }
-    frame=requestAnimationFrame(tick);
-  }
-  function sync(){
-    cancelAnimationFrame(frame);
-    last=performance.now();
-    if(active && visible && at===null && !document.hidden) frame=requestAnimationFrame(tick);
-  }
+  function tick(now){if(now-last>33){elapsed+=Math.min(now-last,80);last=now;draw()}frame=requestAnimationFrame(tick)}
+  function sync(){cancelAnimationFrame(frame);last=performance.now();if(active&&visible&&at===null&&!document.hidden)frame=requestAnimationFrame(tick)}
   function setMotion(go){
-    active=go;
-    motion.querySelector('use').setAttribute("href",go?"#pause":"#play");
-    motion.title=go?"Pause animation":"Play animation";
-    motion.setAttribute("aria-label",motion.title);
-    draw();sync();
+    active=go;motion.querySelector("use").setAttribute("href",go?"#pause":"#play");
+    motion.title=go?"Pause animation":"Play animation";motion.setAttribute("aria-label",motion.title);draw();sync();
   }
   function probe(k){
-    if(k===at) return;
+    if(k===at)return;
     at=k;sync();draw();
-    const [l,m,h]=quantiles(at);
-    const values = "Day "+k+" · simulated\nP90   "+h.toFixed(2)+"\nP50   "+m.toFixed(2)+"\nP10   "+l.toFixed(2);
+    const [l,m,h]=result.bands[k],p=result.points[k];
+    let lines;
+    if(result.kind==="kairos"){
+      const q=result.posterior[k];
+      lines=["Bar "+k+" · simulated","P90      "+signed(h,2),"Median   "+signed(m,2),"P10      "+signed(l,2),"Bear "+Math.round(q[0]*100)+"% · Flat "+Math.round(q[1]*100)+"% · Bull "+Math.round(q[2]*100)+"%","Selected path "+signed(result.trace[k],2)];
+    }else{
+      lines=[dateLabel(p.date)+" · HE"+p.hour+" "+(result.kind==="toronto"?"EST":"CT"),result.unit,
+        "P90      "+signed(h,2),"Median   "+signed(m,2),"P10      "+signed(l,2),
+        "Forecast "+signed(p.forecast,2),"Observed "+signed(p.actual,2)];
+      if(result.strip)lines.push("High pressure "+(100*p.p).toFixed(1)+"%");
+    }
+    const values=lines.join("\n");
     tip.textContent=values;tip.hidden=false;
-    const px=x(at), w=tip.offsetWidth;
-    tip.style.left=Math.max(0,Math.min(width-w,px+w+13<width?px+13:px-w-13))+"px";
+    const px=x(k),w=tip.offsetWidth;
+    tip.style.left=Math.max(0,Math.min(width-w,px+w+12<width?px+12:px-w-12))+"px";
     if(document.activeElement===plot)$("#announcer").textContent=values;
   }
   function clearProbe(){at=null;tip.hidden=true;sync();draw()}
-  function inspect(e){
-    const px=e.clientX-plot.getBoundingClientRect().left;
-    probe(Math.round(Math.max(0,Math.min(1,(px-x(0))/(right-x(0))))*T));
-  }
-  plot.addEventListener("pointermove",inspect);
-  plot.addEventListener("pointerdown",inspect);
+  function inspect(e){if(!x)return;probe(Math.round(Math.max(0,Math.min(1,(e.clientX-plot.getBoundingClientRect().left-x(0))/(right-x(0))))*T))}
+  plot.addEventListener("pointermove",inspect);plot.addEventListener("pointerdown",inspect);
   plot.addEventListener("pointerleave",e=>{if(e.pointerType!=="touch")clearProbe()});
-  plot.addEventListener("pointercancel",clearProbe);
-  plot.addEventListener("blur",clearProbe);
+  plot.addEventListener("pointercancel",clearProbe);plot.addEventListener("blur",clearProbe);
   document.addEventListener("pointerdown",e=>{if(e.target!==plot&&at!==null)clearProbe()});
   plot.addEventListener("keydown",e=>{
     if(e.key==="Escape")return clearProbe();
-    const k=at??126;
-    const amount=e.shiftKey?21:1;
-    const target={ArrowLeft:k-amount,ArrowRight:k+amount,Home:0,End:T}[e.key];
-    if(target===undefined)return;
-    e.preventDefault();probe(Math.max(0,Math.min(T,target)));
+    const k=at??Math.round(T/2),amount=e.shiftKey?8:1;
+    const next={ArrowLeft:k-amount,ArrowRight:k+amount,Home:0,End:T}[e.key];
+    if(next===undefined)return;e.preventDefault();probe(Math.max(0,Math.min(T,next)));
   });
   motion.onclick=()=>setMotion(!active);
   $("#resample").onclick=()=>{seed=(seed+7253)>>>0;simulate()};
@@ -199,6 +231,5 @@
   new ResizeObserver(()=>{clearProbe();render()}).observe(plot);
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(plot);
   document.addEventListener("visibilitychange",sync);
-  simulate();setMotion(active);
-  document.fonts.ready.then(render);
+  simulate();setMotion(active);document.fonts.ready.then(render);
 })();

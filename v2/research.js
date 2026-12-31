@@ -159,6 +159,9 @@
       <div id="replay"></div>
       ${table(["Rule","Net USD","Sharpe","Max DD"],[["Wind + solar","−201.74","−0.098","241.91"],["Medians only","−239.98","−0.169","265.85"],["Price only","−667.11","−0.380","669.24"],["Always buy","+80.70","0.027","344.89"]])}
       <p class="data-note">Simulated full fills at $1 per traded MWh. Daily Sharpe includes idle days and is unannualized. Max DD measures the largest decline in end-of-day equity in USD.</p>
+      <h3>Stochastic scenario display</h3>
+      <p>The homepage uses the recorded weather-model forecasts and earlier errors to generate 128 possible spread trajectories. A within-day mean-reverting residual is combined with occasional shocks sampled from the largest historical errors. Fit: Oct 1–Nov 29; display: Nov 30–Dec 26 (three delivery hours per day, 2026). The dashed line tracks what happened. The shaded range covers the middle 80% of simulations at each hour. Its coverage on new data remains untested.</p>
+      <p class="math">ε<sub>t</sub> = με + φ(ε<sub>t−1</sub> − με) + σZ<sub>t</sub> + J<sub>t</sub></p>
       <h3>What failed</h3>
       <p>Even before costs, the weather model lost $32.74. Its 169 trades added $169 in assumed fees. Across 5,000 resamples of seven-day blocks, the middle 95% of daily Sharpe estimates ran from −0.313 to +0.097. One season and potentially revised data leave the edge uncertain.</p>
       <div class="paper-links">${link(notes+'ercot.ipynb','Notebook','notebook')}${link(aether+'/tree/main/ercot','Source & data')}${link("https://jxs-aether.vercel.app/#ercot","AETHER report","book")}</div>`
@@ -178,6 +181,9 @@
       <h3>A missed spike</h3>
       <p>In a separate 27-day AETHER replay, my nearest-neighbor and hidden Markov models forecast −6.26 CAD/MWh for the hour ending at 19:00 on December 15. The actual spread was +85.26. The simulated sale lost CAD 86.26 after costs. The LSTM skipped that hour.</p>
       <p>I also tested a fixed-point version for the Tang Nano 9K FPGA. Its simulation matched all 108 decisions made by the original blend. Physical board testing is still pending.</p>
+      <h3>Stochastic scenario display</h3>
+      <p>For each simulated day, the chart samples low or high grid pressure using the probability recorded by AETHER’s HMM. The baseline averages that state’s estimated spread with the LC forecast. Mean-reverting residual noise and empirical price shocks are calibrated against the first ten days of replay errors (Nov 26–Dec 5); the chart displays the remaining 17 days (Dec 6–22, 2026). It covers four evening hours per day, with a fresh residual draw each day. The shaded range covers the middle 80% of simulations at each hour. Its coverage on new data remains untested.</p>
+      <p class="math">ΔP<sub>t</sub> = ½(LC<sub>t</sub> + μ<sub>z,t</sub>) + ε<sub>t</sub></p>
       <h3>Limits of the comparison</h3>
       <p>The same observations set the threshold and measure the exceedances. Adjacent hours can share one grid shock. To test forecasting value, I would fit each hour separately using earlier dates and score the next month without changing the threshold.</p>
       <div class="paper-links">${link(notes+'toronto.ipynb','Notebook','notebook')}${link(aether+'/tree/main/data','IESO data')}${link(aether+"/tree/main/hardware","FPGA")}${link("https://jxs-aether.vercel.app/#toronto","Toronto replay","book")}</div>`
@@ -191,6 +197,8 @@
       <h3>Estimate the regime</h3>
       <p>I scale each price change by the previous bar’s average true range (ATR). A three-state Gaussian hidden Markov model fits earlier returns, then updates state probabilities as each new return arrives. A blocked signal expires on that bar.</p>
       ${table(["V5 default","Value"],[["Rolling sample","300 observations"],["Refit interval","100 observations"],["Minimum probability","55%"],["Persistence","2 bars"],["Directional mean","At least 0.05 ATR in direction"]])}
+      <h3>Regime simulation</h3>
+      <p>The homepage simulates 128 synthetic intraday paths with persistent bear, neutral and bull states. Gaussian returns drive an indexed price series; each new return updates the forward-filtered HMM probabilities for the highlighted path. I chose illustrative parameters to show how the filter reacts as returns change. The probabilities describe the three regimes and say nothing about the odds of a profitable option trade.</p>
       <h3>What the tests cover</h3>
       <p>Nine Python tests passed for the reference regime model. They check the state probabilities against exact calculations on small examples, exclude the current bar from refits and verify that later bars leave earlier outputs unchanged.</p>
       <p>A 55% state probability describes a return cluster. To measure the odds of a profitable option trade, I would compare the same signals with and without the filter, using timestamped option bid and ask quotes and the same exit rules. The Python tests only check model logic.</p>
@@ -239,7 +247,7 @@
     if($("#threshold"))$("#threshold").oninput=redraw;
     redraw();
   }
-  $$(".study a[href^='#memo/']").forEach(a=>{
+  $$(".study a[href^='#memo/'], #chart-caption").forEach(a=>{
     a.addEventListener("click",e=>{
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();

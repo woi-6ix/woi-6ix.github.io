@@ -13,17 +13,25 @@ A static portfolio for power markets, options research and trading systems. To p
 
 Both notebooks include executed outputs. Run their cells in order in a Python 3.11+ kernel. They use only the standard library and read the [pinned AETHER snapshot](https://github.com/woi-6ix/AETHER-Power-LC-Engine/tree/bb565effb56a59381dcc104d8c0f7af505d8afc1) over HTTPS, or local CSV files if launched from the root of that checkout. Running `python3 v2/verify.py` from the portfolio root reruns both notebooks without Jupyter and checks the data used on the page.
 
-## Simulation
+## Project-specific stochastic scenarios
 
-[paths.js](paths.js) uses 128 independent sequences of standard normal draws over 252 time steps in one model year. The starting level is 100. The menu reuses the same draws to compare processes. Resampling changes the seed. Each highlighted line is a sample path selected by terminal rank, or midpoint rank for the bridge. The pointwise percentiles use all 128 paths.
+The hero uses [scenario-model.js](scenario-model.js) and [scenario-data.js](scenario-data.js). The source data is pinned to AETHER commit `bb565effb56a59381dcc104d8c0f7af505d8afc1` ([Toronto signals](https://github.com/woi-6ix/AETHER-Power-LC-Engine/blob/bb565effb56a59381dcc104d8c0f7af505d8afc1/results/signals.csv), [IESO data](https://github.com/woi-6ix/AETHER-Power-LC-Engine/tree/bb565effb56a59381dcc104d8c0f7af505d8afc1/data), [ERCOT ledger](https://github.com/woi-6ix/AETHER-Power-LC-Engine/blob/bb565effb56a59381dcc104d8c0f7af505d8afc1/ercot/ledger.csv)).
 
-| Process | Parameters | Update |
+| Mode | Inputs | Display window |
 | --- | --- | --- |
-| [Geometric Brownian motion](https://www.randomservices.org/random/brown/Geometric.html) | μ = 0.04, σ = 0.18 | Exact lognormal transition |
-| [Ornstein–Uhlenbeck](https://www.quantstart.com/articles/Basics-of-Statistical-Mean-Reversion-Testing/) | θ = 4, μ = 100, σ = 28 | Exact Gaussian transition |
-| [Brownian bridge](https://randomservices.org/random/brown/Bridge.html) | Endpoints 100, scale 28 | Subtract the line joining the Brownian endpoints |
+| AETHER · Toronto | Real LC forecast, HMM state means and high-pressure probabilities, blended forecast; observed hourly RT minus DA spread | Dec 6–22, 2026, four evening delivery hours per day |
+| AETHER · ERCOT | Real weather-based LC spread forecast and observed RT minus DA spread | Nov 30–Dec 26, 2026, three delivery hours per day |
+| KAIROS · HMM | Synthetic state-dependent returns and forward-filtered probabilities | 80 simulated bars, initial index 100 |
 
-These parameters are illustrative. The moving dots follow existing simulated paths. Hover, tap or use the left and right keys to inspect a day. Hold Shift to move 21 steps. Home and End select the two endpoints. Escape clears the readout. Reduced-motion preferences stop playback by default.
+Each power model uses earlier forecast errors for calibration. The first 40 Toronto hours cover Nov 26–Dec 5 and the first 180 ERCOT hours cover Oct 1–Nov 29. The residual center and robust scale are the median and 1.4826 × MAD. Fit a mean-reverting AR(1) to consecutive within-day central residuals, excluding observations outside 2.5 robust scales. Sample the empirical extreme signed deviations independently with their observed frequency, and reset residuals at the first selected hour of each day. Toronto draws one pressure state per day from the recorded HMM probability and averages its state mean with LC. ERCOT uses the recorded weather-model forecast directly.
+
+The 128 draws show conditional scenarios around frozen retrospective forecasts. They do not reproduce AETHER's production forecasting engine, provide live forecasts, or establish validated coverage of a prediction interval. The bands are pointwise 10th, 50th and 90th percentiles. The chart connects selected delivery hours, not a continuous full-day time series. The residual calibration excludes outcomes from the display window.
+
+KAIROS uses a persistent three-state Markov chain and synthetic Gaussian emissions, followed by a forward probability update equivalent in form to the Python reference filter. The parameters are illustrative. The lower strip shows filtered state probabilities for the first path, selected before its return is known. In Toronto the strip shows the recorded probability of high grid pressure. Neither mode estimates the chance of a profitable trade.
+
+The dropdown switches projects. Resample changes the deterministic seed. Play/Pause controls the scan over already simulated paths. Hover, tap or use the arrow keys to inspect a point. Home/End select endpoints, Shift moves eight points, and Escape clears inspection. Reduced-motion settings pause playback initially.
+
+Run `node scenario-model.test.cjs` from this directory to verify determinism, source-field preservation, calibration isolation, finite paths, ordered percentiles and normalized HMM probabilities.
 
 ## Files
 

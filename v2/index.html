@@ -9,10 +9,12 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Inter_400Regular.woff">
   <link rel="preload" as="font" type="font/woff" crossorigin href="fonts/Inter_700Bold.woff">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?v=project-scenarios-1">
   <script src="data.js" defer></script>
-  <script src="paths.js" defer></script>
-  <script src="research.js" defer></script>
+  <script src="scenario-data.js?v=1" defer></script>
+  <script src="scenario-model.js?v=1" defer></script>
+  <script src="paths.js?v=project-scenarios-1" defer></script>
+  <script src="research.js?v=project-scenarios-1" defer></script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -53,26 +55,35 @@
           <a href="https://www.researchgate.net/profile/Satya-Sathwik-Juttada" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#rg"/></svg>ResearchGate</a>
         </div>
       </div>
-      <figure class="simulation" aria-label="Stochastic process simulator">
+      <figure class="simulation" aria-label="Project-specific stochastic simulation">
+        <div class="chart-heading">
+          <div><span id="chart-title">Toronto · Real-time − day-ahead</span><span id="chart-meta">CAD/MWh · HE17–20 EST · Dec 2026</span></div>
+          <div class="equation" aria-hidden="true" id="equation">ΔP<sub>t</sub> = ½(LC<sub>t</sub> + μ<sub>z,t</sub>) + ε<sub>t</sub></div>
+        </div>
         <div class="graph">
-          <canvas id="simulation" tabindex="0" role="img" aria-describedby="graphHelp" aria-label="Simulated price paths over 252 trading days"></canvas>
-          <div class="equation" aria-hidden="true" id="equation">dS<sub>t</sub> = μS<sub>t</sub> dt + σS<sub>t</sub> dW<sub>t</sub></div>
+          <canvas id="simulation" tabindex="0" role="img" aria-describedby="graphHelp" aria-label="AETHER recorded forecasts and simulated electricity price spreads"></canvas>
           <output class="probe" hidden></output>
+        </div>
+        <div class="project-chart-key" aria-label="Chart legend">
+          <span class="key-sim">P10–90 + median</span>
+          <span id="forecast-key" class="key-forecast">Forecast</span>
+          <span id="actual-key" class="key-actual">Observed</span>
         </div>
         <figcaption>
           <label class="model"><svg class="icon" aria-hidden="true"><use href="#curve"/></svg>
-            <span id="model-name">Geometric Brownian motion</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
-            <select aria-label="Stochastic model" id="model">
-              <option value="gbm">Geometric Brownian motion</option>
-              <option value="ou">Ornstein–Uhlenbeck</option>
-              <option value="bridge">Brownian bridge</option>
+            <span id="model-name">AETHER · Toronto</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>
+            <select aria-label="Project simulation" id="model">
+              <option value="toronto">AETHER · Toronto</option>
+              <option value="ercot">AETHER · ERCOT</option>
+              <option value="kairos">KAIROS · HMM</option>
             </select>
           </label>
-          <span class="sim-detail">128 simulated paths</span>
+          <span class="sim-detail">128 simulations</span>
           <button id="resample" aria-label="Resample paths" title="Resample paths"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg></button>
           <button id="motion" aria-label="Pause animation" title="Pause animation"><svg class="icon" aria-hidden="true"><use href="#pause"/></svg></button>
         </figcaption>
-        <span id="graphHelp" class="sr">Illustrative Monte Carlo paths starting at 100. Hover or use the left and right arrow keys to inspect the median and the 10th and 90th percentiles. Select a different process or resample to run again.</span>
+        <div class="chart-foot"><a href="#memo/toronto" id="chart-caption">Mean reversion + jumps</a><span id="strip-label">HMM · high pressure</span></div>
+        <span id="graphHelp" class="sr">Historical AETHER data and separate stress simulations. Use the project menu, hover or press arrow keys to inspect a point.</span>
         <span id="announcer" class="sr" role="status"></span>
       </figure>
     </section>
